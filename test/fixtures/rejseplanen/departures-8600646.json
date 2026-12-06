@@ -1,0 +1,1161 @@
+{
+  "Departure": [
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70000#TA#0#DA#230525#1S#8600646#ZE#M2#ZB#Metro M2#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "Metro M2",
+        "internalName": "Metro M2",
+        "displayNumber": "M2",
+        "num": "M2",
+        "line": "M2",
+        "lineId": "MET_M2",
+        "catOut": "MET",
+        "catIn": "MET",
+        "catCode": "5",
+        "cls": "1024",
+        "catOutS": "MET",
+        "catOutL": "Metro",
+        "operatorCode": "MET",
+        "operator": "Metroselskabet",
+        "admin": "000001",
+        "matchId": "M2",
+        "icon": {
+          "res": "prod_metro"
+        },
+        "operatorInfo": {
+          "name": "Metroselskabet",
+          "nameS": "MET",
+          "nameN": "MET",
+          "nameL": "Metroselskabet"
+        }
+      },
+      "Product": [
+        {
+          "name": "Metro M2",
+          "internalName": "Metro M2",
+          "displayNumber": "M2",
+          "num": "M2",
+          "line": "M2",
+          "lineId": "MET_M2",
+          "catOut": "MET",
+          "catIn": "MET",
+          "catCode": "5",
+          "cls": "1024",
+          "catOutS": "MET",
+          "catOutL": "Metro",
+          "operatorCode": "MET",
+          "operator": "Metroselskabet",
+          "admin": "000001",
+          "matchId": "M2",
+          "icon": {
+            "res": "prod_metro"
+          },
+          "operatorInfo": {
+            "name": "Metroselskabet",
+            "nameS": "MET",
+            "nameN": "MET",
+            "nameL": "Metroselskabet"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "Metro M2",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PROGNOSED",
+      "time": "11:14:00",
+      "date": "2025-05-23",
+      "track": "2",
+      "platform": {
+        "type": "PL",
+        "text": "2"
+      },
+      "rtTime": "11:14:00",
+      "rtDate": "2025-05-23",
+      "rtTrack": "2",
+      "rtPlatform": {
+        "type": "PL",
+        "text": "2"
+      },
+      "reachable": true,
+      "direction": "Lufthavnen St. (Metro)",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70001#TA#0#DA#230525#1S#8600646#ZE#A#ZB#S-tog A#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "S-tog A",
+        "internalName": "S-tog A",
+        "displayNumber": "A",
+        "num": "A",
+        "line": "A",
+        "lineId": "DSB_A",
+        "catOut": "S-Tog",
+        "catIn": "S-Tog",
+        "catCode": "5",
+        "cls": "16",
+        "catOutS": "S-Tog",
+        "catOutL": "S-Tog",
+        "operatorCode": "DSB",
+        "operator": "DSB S-tog",
+        "admin": "000001",
+        "matchId": "A",
+        "icon": {
+          "res": "prod_stog"
+        },
+        "operatorInfo": {
+          "name": "DSB S-tog",
+          "nameS": "DSB",
+          "nameN": "DSB",
+          "nameL": "DSB S-tog"
+        }
+      },
+      "Product": [
+        {
+          "name": "S-tog A",
+          "internalName": "S-tog A",
+          "displayNumber": "A",
+          "num": "A",
+          "line": "A",
+          "lineId": "DSB_A",
+          "catOut": "S-Tog",
+          "catIn": "S-Tog",
+          "catCode": "5",
+          "cls": "16",
+          "catOutS": "S-Tog",
+          "catOutL": "S-Tog",
+          "operatorCode": "DSB",
+          "operator": "DSB S-tog",
+          "admin": "000001",
+          "matchId": "A",
+          "icon": {
+            "res": "prod_stog"
+          },
+          "operatorInfo": {
+            "name": "DSB S-tog",
+            "nameS": "DSB",
+            "nameN": "DSB",
+            "nameL": "DSB S-tog"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "S-tog A",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PROGNOSED",
+      "time": "11:15:00",
+      "date": "2025-05-23",
+      "track": "1",
+      "platform": {
+        "type": "PL",
+        "text": "1"
+      },
+      "rtTime": "11:15:00",
+      "rtDate": "2025-05-23",
+      "rtTrack": "1",
+      "rtPlatform": {
+        "type": "PL",
+        "text": "1"
+      },
+      "reachable": true,
+      "direction": "Hundige St.",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70002#TA#0#DA#230525#1S#8600646#ZE#5C#ZB#Bus 5C#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "Bus 5C",
+        "internalName": "Bus 5C",
+        "displayNumber": "5C",
+        "num": "5C",
+        "line": "5C",
+        "lineId": "MOV_5C",
+        "catOut": "Bus",
+        "catIn": "Bus",
+        "catCode": "5",
+        "cls": "32",
+        "catOutS": "Bus",
+        "catOutL": "Bus",
+        "operatorCode": "MOV",
+        "operator": "Movia",
+        "admin": "000001",
+        "matchId": "5C",
+        "icon": {
+          "res": "prod_bus"
+        },
+        "operatorInfo": {
+          "name": "Movia",
+          "nameS": "MOV",
+          "nameN": "MOV",
+          "nameL": "Movia"
+        }
+      },
+      "Product": [
+        {
+          "name": "Bus 5C",
+          "internalName": "Bus 5C",
+          "displayNumber": "5C",
+          "num": "5C",
+          "line": "5C",
+          "lineId": "MOV_5C",
+          "catOut": "Bus",
+          "catIn": "Bus",
+          "catCode": "5",
+          "cls": "32",
+          "catOutS": "Bus",
+          "catOutL": "Bus",
+          "operatorCode": "MOV",
+          "operator": "Movia",
+          "admin": "000001",
+          "matchId": "5C",
+          "icon": {
+            "res": "prod_bus"
+          },
+          "operatorInfo": {
+            "name": "Movia",
+            "nameS": "MOV",
+            "nameN": "MOV",
+            "nameL": "Movia"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "Bus 5C",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PROGNOSED",
+      "time": "11:15:00",
+      "date": "2025-05-23",
+      "rtTime": "11:19:00",
+      "rtDate": "2025-05-23",
+      "reachable": true,
+      "direction": "Husum Torv",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70003#TA#0#DA#230525#1S#8600646#ZE#M1#ZB#Metro M1#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "Metro M1",
+        "internalName": "Metro M1",
+        "displayNumber": "M1",
+        "num": "M1",
+        "line": "M1",
+        "lineId": "MET_M1",
+        "catOut": "MET",
+        "catIn": "MET",
+        "catCode": "5",
+        "cls": "1024",
+        "catOutS": "MET",
+        "catOutL": "Metro",
+        "operatorCode": "MET",
+        "operator": "Metroselskabet",
+        "admin": "000001",
+        "matchId": "M1",
+        "icon": {
+          "res": "prod_metro"
+        },
+        "operatorInfo": {
+          "name": "Metroselskabet",
+          "nameS": "MET",
+          "nameN": "MET",
+          "nameL": "Metroselskabet"
+        }
+      },
+      "Product": [
+        {
+          "name": "Metro M1",
+          "internalName": "Metro M1",
+          "displayNumber": "M1",
+          "num": "M1",
+          "line": "M1",
+          "lineId": "MET_M1",
+          "catOut": "MET",
+          "catIn": "MET",
+          "catCode": "5",
+          "cls": "1024",
+          "catOutS": "MET",
+          "catOutL": "Metro",
+          "operatorCode": "MET",
+          "operator": "Metroselskabet",
+          "admin": "000001",
+          "matchId": "M1",
+          "icon": {
+            "res": "prod_metro"
+          },
+          "operatorInfo": {
+            "name": "Metroselskabet",
+            "nameS": "MET",
+            "nameN": "MET",
+            "nameL": "Metroselskabet"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "Metro M1",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PROGNOSED",
+      "time": "11:16:00",
+      "date": "2025-05-23",
+      "track": "1",
+      "platform": {
+        "type": "PL",
+        "text": "1"
+      },
+      "rtTime": "11:16:00",
+      "rtDate": "2025-05-23",
+      "rtTrack": "1",
+      "rtPlatform": {
+        "type": "PL",
+        "text": "1"
+      },
+      "reachable": true,
+      "direction": "Vanløse St. (Metro)",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70004#TA#0#DA#230525#1S#8600646#ZE#B#ZB#S-tog B#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "S-tog B",
+        "internalName": "S-tog B",
+        "displayNumber": "B",
+        "num": "B",
+        "line": "B",
+        "lineId": "DSB_B",
+        "catOut": "S-Tog",
+        "catIn": "S-Tog",
+        "catCode": "5",
+        "cls": "16",
+        "catOutS": "S-Tog",
+        "catOutL": "S-Tog",
+        "operatorCode": "DSB",
+        "operator": "DSB S-tog",
+        "admin": "000001",
+        "matchId": "B",
+        "icon": {
+          "res": "prod_stog"
+        },
+        "operatorInfo": {
+          "name": "DSB S-tog",
+          "nameS": "DSB",
+          "nameN": "DSB",
+          "nameL": "DSB S-tog"
+        }
+      },
+      "Product": [
+        {
+          "name": "S-tog B",
+          "internalName": "S-tog B",
+          "displayNumber": "B",
+          "num": "B",
+          "line": "B",
+          "lineId": "DSB_B",
+          "catOut": "S-Tog",
+          "catIn": "S-Tog",
+          "catCode": "5",
+          "cls": "16",
+          "catOutS": "S-Tog",
+          "catOutL": "S-Tog",
+          "operatorCode": "DSB",
+          "operator": "DSB S-tog",
+          "admin": "000001",
+          "matchId": "B",
+          "icon": {
+            "res": "prod_stog"
+          },
+          "operatorInfo": {
+            "name": "DSB S-tog",
+            "nameS": "DSB",
+            "nameN": "DSB",
+            "nameL": "DSB S-tog"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "S-tog B",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PLANNED",
+      "time": "11:17:00",
+      "date": "2025-05-23",
+      "track": "2",
+      "platform": {
+        "type": "PL",
+        "text": "2"
+      },
+      "reachable": true,
+      "direction": "Holte St.",
+      "directionFlag": "1",
+      "cancelled": true
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70005#TA#0#DA#230525#1S#8600646#ZE#350S#ZB#Bus 350S#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "Bus 350S",
+        "internalName": "Bus 350S",
+        "displayNumber": "350S",
+        "num": "350S",
+        "line": "350S",
+        "lineId": "MOV_350S",
+        "catOut": "S-Bus",
+        "catIn": "S-Bus",
+        "catCode": "5",
+        "cls": "64",
+        "catOutS": "S-Bus",
+        "catOutL": "S-Bus",
+        "operatorCode": "MOV",
+        "operator": "Movia",
+        "admin": "000001",
+        "matchId": "350S",
+        "icon": {
+          "res": "prod_sbus"
+        },
+        "operatorInfo": {
+          "name": "Movia",
+          "nameS": "MOV",
+          "nameN": "MOV",
+          "nameL": "Movia"
+        }
+      },
+      "Product": [
+        {
+          "name": "Bus 350S",
+          "internalName": "Bus 350S",
+          "displayNumber": "350S",
+          "num": "350S",
+          "line": "350S",
+          "lineId": "MOV_350S",
+          "catOut": "S-Bus",
+          "catIn": "S-Bus",
+          "catCode": "5",
+          "cls": "64",
+          "catOutS": "S-Bus",
+          "catOutL": "S-Bus",
+          "operatorCode": "MOV",
+          "operator": "Movia",
+          "admin": "000001",
+          "matchId": "350S",
+          "icon": {
+            "res": "prod_sbus"
+          },
+          "operatorInfo": {
+            "name": "Movia",
+            "nameS": "MOV",
+            "nameN": "MOV",
+            "nameL": "Movia"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "Bus 350S",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PROGNOSED",
+      "time": "11:18:00",
+      "date": "2025-05-23",
+      "rtTime": "11:18:00",
+      "rtDate": "2025-05-23",
+      "reachable": true,
+      "direction": "Ballerup St.",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70008#TA#0#DA#230525#1S#8600646#ZE#M2#ZB#Metro M2#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "Metro M2",
+        "internalName": "Metro M2",
+        "displayNumber": "M2",
+        "num": "M2",
+        "line": "M2",
+        "lineId": "MET_M2",
+        "catOut": "MET",
+        "catIn": "MET",
+        "catCode": "5",
+        "cls": "1024",
+        "catOutS": "MET",
+        "catOutL": "Metro",
+        "operatorCode": "MET",
+        "operator": "Metroselskabet",
+        "admin": "000001",
+        "matchId": "M2",
+        "icon": {
+          "res": "prod_metro"
+        },
+        "operatorInfo": {
+          "name": "Metroselskabet",
+          "nameS": "MET",
+          "nameN": "MET",
+          "nameL": "Metroselskabet"
+        }
+      },
+      "Product": [
+        {
+          "name": "Metro M2",
+          "internalName": "Metro M2",
+          "displayNumber": "M2",
+          "num": "M2",
+          "line": "M2",
+          "lineId": "MET_M2",
+          "catOut": "MET",
+          "catIn": "MET",
+          "catCode": "5",
+          "cls": "1024",
+          "catOutS": "MET",
+          "catOutL": "Metro",
+          "operatorCode": "MET",
+          "operator": "Metroselskabet",
+          "admin": "000001",
+          "matchId": "M2",
+          "icon": {
+            "res": "prod_metro"
+          },
+          "operatorInfo": {
+            "name": "Metroselskabet",
+            "nameS": "MET",
+            "nameN": "MET",
+            "nameL": "Metroselskabet"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "Metro M2",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PLANNED",
+      "time": "11:20:00",
+      "date": "2025-05-23",
+      "track": "2",
+      "platform": {
+        "type": "PL",
+        "text": "2"
+      },
+      "reachable": true,
+      "direction": "Lufthavnen St. (Metro)",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70009#TA#0#DA#230525#1S#8600646#ZE#C#ZB#S-tog C#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "S-tog C",
+        "internalName": "S-tog C",
+        "displayNumber": "C",
+        "num": "C",
+        "line": "C",
+        "lineId": "DSB_C",
+        "catOut": "S-Tog",
+        "catIn": "S-Tog",
+        "catCode": "5",
+        "cls": "16",
+        "catOutS": "S-Tog",
+        "catOutL": "S-Tog",
+        "operatorCode": "DSB",
+        "operator": "DSB S-tog",
+        "admin": "000001",
+        "matchId": "C",
+        "icon": {
+          "res": "prod_stog"
+        },
+        "operatorInfo": {
+          "name": "DSB S-tog",
+          "nameS": "DSB",
+          "nameN": "DSB",
+          "nameL": "DSB S-tog"
+        }
+      },
+      "Product": [
+        {
+          "name": "S-tog C",
+          "internalName": "S-tog C",
+          "displayNumber": "C",
+          "num": "C",
+          "line": "C",
+          "lineId": "DSB_C",
+          "catOut": "S-Tog",
+          "catIn": "S-Tog",
+          "catCode": "5",
+          "cls": "16",
+          "catOutS": "S-Tog",
+          "catOutL": "S-Tog",
+          "operatorCode": "DSB",
+          "operator": "DSB S-tog",
+          "admin": "000001",
+          "matchId": "C",
+          "icon": {
+            "res": "prod_stog"
+          },
+          "operatorInfo": {
+            "name": "DSB S-tog",
+            "nameS": "DSB",
+            "nameN": "DSB",
+            "nameL": "DSB S-tog"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "S-tog C",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PROGNOSED",
+      "time": "11:21:00",
+      "date": "2025-05-23",
+      "track": "2",
+      "platform": {
+        "type": "PL",
+        "text": "2"
+      },
+      "rtTime": "11:21:00",
+      "rtDate": "2025-05-23",
+      "rtTrack": "3",
+      "rtPlatform": {
+        "type": "PL",
+        "text": "3"
+      },
+      "reachable": true,
+      "direction": "Klampenborg St.",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70007#TA#0#DA#230525#1S#8600646#ZE#5C#ZB#Bus 5C#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "Bus 5C",
+        "internalName": "Bus 5C",
+        "displayNumber": "5C",
+        "num": "5C",
+        "line": "5C",
+        "lineId": "MOV_5C",
+        "catOut": "Bus",
+        "catIn": "Bus",
+        "catCode": "5",
+        "cls": "32",
+        "catOutS": "Bus",
+        "catOutL": "Bus",
+        "operatorCode": "MOV",
+        "operator": "Movia",
+        "admin": "000001",
+        "matchId": "5C",
+        "icon": {
+          "res": "prod_bus"
+        },
+        "operatorInfo": {
+          "name": "Movia",
+          "nameS": "MOV",
+          "nameN": "MOV",
+          "nameL": "Movia"
+        }
+      },
+      "Product": [
+        {
+          "name": "Bus 5C",
+          "internalName": "Bus 5C",
+          "displayNumber": "5C",
+          "num": "5C",
+          "line": "5C",
+          "lineId": "MOV_5C",
+          "catOut": "Bus",
+          "catIn": "Bus",
+          "catCode": "5",
+          "cls": "32",
+          "catOutS": "Bus",
+          "catOutL": "Bus",
+          "operatorCode": "MOV",
+          "operator": "Movia",
+          "admin": "000001",
+          "matchId": "5C",
+          "icon": {
+            "res": "prod_bus"
+          },
+          "operatorInfo": {
+            "name": "Movia",
+            "nameS": "MOV",
+            "nameN": "MOV",
+            "nameL": "Movia"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "Bus 5C",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PROGNOSED",
+      "time": "11:22:00",
+      "date": "2025-05-23",
+      "rtTime": "11:22:00",
+      "rtDate": "2025-05-23",
+      "reachable": true,
+      "direction": "Husum Torv",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70006#TA#0#DA#230525#1S#8600646#ZE#A#ZB#S-tog A#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "S-tog A",
+        "internalName": "S-tog A",
+        "displayNumber": "A",
+        "num": "A",
+        "line": "A",
+        "lineId": "DSB_A",
+        "catOut": "S-Tog",
+        "catIn": "S-Tog",
+        "catCode": "5",
+        "cls": "16",
+        "catOutS": "S-Tog",
+        "catOutL": "S-Tog",
+        "operatorCode": "DSB",
+        "operator": "DSB S-tog",
+        "admin": "000001",
+        "matchId": "A",
+        "icon": {
+          "res": "prod_stog"
+        },
+        "operatorInfo": {
+          "name": "DSB S-tog",
+          "nameS": "DSB",
+          "nameN": "DSB",
+          "nameL": "DSB S-tog"
+        }
+      },
+      "Product": [
+        {
+          "name": "S-tog A",
+          "internalName": "S-tog A",
+          "displayNumber": "A",
+          "num": "A",
+          "line": "A",
+          "lineId": "DSB_A",
+          "catOut": "S-Tog",
+          "catIn": "S-Tog",
+          "catCode": "5",
+          "cls": "16",
+          "catOutS": "S-Tog",
+          "catOutL": "S-Tog",
+          "operatorCode": "DSB",
+          "operator": "DSB S-tog",
+          "admin": "000001",
+          "matchId": "A",
+          "icon": {
+            "res": "prod_stog"
+          },
+          "operatorInfo": {
+            "name": "DSB S-tog",
+            "nameS": "DSB",
+            "nameN": "DSB",
+            "nameL": "DSB S-tog"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "S-tog A",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PROGNOSED",
+      "time": "11:25:00",
+      "date": "2025-05-23",
+      "track": "1",
+      "platform": {
+        "type": "PL",
+        "text": "1"
+      },
+      "rtTime": "11:26:00",
+      "rtDate": "2025-05-23",
+      "rtTrack": "1",
+      "rtPlatform": {
+        "type": "PL",
+        "text": "1"
+      },
+      "reachable": true,
+      "direction": "Hundige St.",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70010#TA#0#DA#230525#1S#8600646#ZE#5C#ZB#Bus 5C#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "Bus 5C",
+        "internalName": "Bus 5C",
+        "displayNumber": "5C",
+        "num": "5C",
+        "line": "5C",
+        "lineId": "MOV_5C",
+        "catOut": "Bus",
+        "catIn": "Bus",
+        "catCode": "5",
+        "cls": "32",
+        "catOutS": "Bus",
+        "catOutL": "Bus",
+        "operatorCode": "MOV",
+        "operator": "Movia",
+        "admin": "000001",
+        "matchId": "5C",
+        "icon": {
+          "res": "prod_bus"
+        },
+        "operatorInfo": {
+          "name": "Movia",
+          "nameS": "MOV",
+          "nameN": "MOV",
+          "nameL": "Movia"
+        }
+      },
+      "Product": [
+        {
+          "name": "Bus 5C",
+          "internalName": "Bus 5C",
+          "displayNumber": "5C",
+          "num": "5C",
+          "line": "5C",
+          "lineId": "MOV_5C",
+          "catOut": "Bus",
+          "catIn": "Bus",
+          "catCode": "5",
+          "cls": "32",
+          "catOutS": "Bus",
+          "catOutL": "Bus",
+          "operatorCode": "MOV",
+          "operator": "Movia",
+          "admin": "000001",
+          "matchId": "5C",
+          "icon": {
+            "res": "prod_bus"
+          },
+          "operatorInfo": {
+            "name": "Movia",
+            "nameS": "MOV",
+            "nameN": "MOV",
+            "nameL": "Movia"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "Bus 5C",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PLANNED",
+      "time": "11:29:00",
+      "date": "2025-05-23",
+      "reachable": true,
+      "direction": "Lufthavnen",
+      "directionFlag": "1"
+    },
+    {
+      "JourneyDetailRef": {
+        "ref": "2|#VN#1#ST#1747907666#PI#0#ZI#70011#TA#0#DA#230525#1S#8600646#ZE#350S#ZB#Bus 350S#"
+      },
+      "JourneyStatus": "P",
+      "ProductAtStop": {
+        "name": "Bus 350S",
+        "internalName": "Bus 350S",
+        "displayNumber": "350S",
+        "num": "350S",
+        "line": "350S",
+        "lineId": "MOV_350S",
+        "catOut": "S-Bus",
+        "catIn": "S-Bus",
+        "catCode": "5",
+        "cls": "64",
+        "catOutS": "S-Bus",
+        "catOutL": "S-Bus",
+        "operatorCode": "MOV",
+        "operator": "Movia",
+        "admin": "000001",
+        "matchId": "350S",
+        "icon": {
+          "res": "prod_sbus"
+        },
+        "operatorInfo": {
+          "name": "Movia",
+          "nameS": "MOV",
+          "nameN": "MOV",
+          "nameL": "Movia"
+        }
+      },
+      "Product": [
+        {
+          "name": "Bus 350S",
+          "internalName": "Bus 350S",
+          "displayNumber": "350S",
+          "num": "350S",
+          "line": "350S",
+          "lineId": "MOV_350S",
+          "catOut": "S-Bus",
+          "catIn": "S-Bus",
+          "catCode": "5",
+          "cls": "64",
+          "catOutS": "S-Bus",
+          "catOutL": "S-Bus",
+          "operatorCode": "MOV",
+          "operator": "Movia",
+          "admin": "000001",
+          "matchId": "350S",
+          "icon": {
+            "res": "prod_sbus"
+          },
+          "operatorInfo": {
+            "name": "Movia",
+            "nameS": "MOV",
+            "nameN": "MOV",
+            "nameL": "Movia"
+          },
+          "routeIdxFrom": "3",
+          "routeIdxTo": "20"
+        }
+      ],
+      "Notes": {
+        "Note": [
+          {
+            "key": "FR",
+            "type": "A",
+            "priority": "99",
+            "txtN": "Cykelmedtagning gratis",
+            "value": "Cykelmedtagning gratis"
+          }
+        ]
+      },
+      "name": "Bus 350S",
+      "type": "ST",
+      "stop": "Nørreport St.",
+      "stopid": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@",
+      "stopExtId": "8600646",
+      "lon": 12.571708,
+      "lat": 55.683683,
+      "isMainMast": true,
+      "prognosisType": "PLANNED",
+      "time": "11:38:00",
+      "date": "2025-05-23",
+      "reachable": true,
+      "direction": "Ballerup St.",
+      "directionFlag": "1"
+    }
+  ],
+  "TechnicalMessages": {
+    "TechnicalMessage": [
+      {
+        "value": "2025-05-23 11:12:50",
+        "key": "requestTime"
+      }
+    ]
+  },
+  "serverVersion": "2.49.1",
+  "dialectVersion": "2.45-Rejseplanen",
+  "planRtTs": "2025-05-23T11:12:39+02:00",
+  "requestId": "synthetic0000001"
+}

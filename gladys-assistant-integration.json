@@ -1,177 +1,1519 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "Rejseplanen",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Next departures in Denmark (bus, S-tog, Metro, trains, ferries): delays, cancellations, tracks.",
+    "fr": "Prochains départs au Danemark (bus, S-tog, métro, trains, ferries) : retards, suppressions, voies.",
+    "de": "Nächste Abfahrten in Dänemark (Bus, S-Bahn, Metro, Züge, Fähren): Verspätungen, Ausfälle, Gleise.",
+    "es": "Próximas salidas en Dinamarca (autobús, S-tog, metro, trenes, ferris): retrasos, cancelaciones, vías"
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
-  "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
-  "transports": ["local", "cloud"],
+  "docker_image": "ghcr.io/guim31/gladys-rejseplanen:1.0.0",
+  "gladys_version": ">=5.3.0",
+  "cover_image": "https://raw.githubusercontent.com/guim31/gladys-rejseplanen/main/cover.png",
+  "categories": ["transport"],
+  "countries": ["DK"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "How it works",
+        "fr": "Comment ça marche",
+        "de": "So funktioniert es",
+        "es": "Cómo funciona"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Ask Rejseplanen Labs for a free API key (accessId) and paste it below. Then find your stops with the actions, add them (with optional line, direction and transport type filters) and create their devices in the Discover tab.",
+        "fr": "Demandez une clé API gratuite (accessId) à Rejseplanen Labs et collez-la ci-dessous. Cherchez ensuite vos arrêts avec les actions, ajoutez-les (avec des filtres facultatifs de ligne, de direction et de type de transport) et créez leurs appareils dans l'onglet Découverte.",
+        "de": "Beantrage bei Rejseplanen Labs einen kostenlosen API-Schlüssel (accessId) und füge ihn unten ein. Suche dann deine Haltestellen mit den Aktionen, füge sie hinzu (optional mit Filtern nach Linie, Richtung und Verkehrsmittel) und lege ihre Geräte im Tab „Entdecken“ an.",
+        "es": "Solicite una clave API gratuita (accessId) a Rejseplanen Labs y péguela abajo. Después busque sus paradas con las acciones, añádalas (con filtros opcionales de línea, dirección y tipo de transporte) y cree sus dispositivos en la pestaña Descubrir."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/guim31/gladys-rejseplanen/blob/main/docs/en.md",
+          "label": {
+            "en": "Setup guide",
+            "fr": "Guide d'installation",
+            "de": "Anleitung",
+            "es": "Guía de instalación"
+          }
+        },
+        {
+          "url": "https://labs.rejseplanen.dk",
+          "label": {
+            "en": "Rejseplanen Labs (free key)",
+            "fr": "Rejseplanen Labs (clé gratuite)",
+            "de": "Rejseplanen Labs (kostenloser Schlüssel)",
+            "es": "Rejseplanen Labs (clave gratuita)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "access_id",
+      "type": "secret",
+      "label": {
+        "en": "Rejseplanen API key (accessId)",
+        "fr": "Clé API Rejseplanen (accessId)",
+        "de": "Rejseplanen-API-Schlüssel (accessId)",
+        "es": "Clave API de Rejseplanen (accessId)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Free for private use, 50,000 requests a month. Without it nothing is read.",
+        "fr": "Gratuite pour un usage privé, 50 000 requêtes par mois. Sans elle, rien n'est lu.",
+        "de": "Kostenlos für private Nutzung, 50.000 Anfragen im Monat. Ohne ihn wird nichts gelesen.",
+        "es": "Gratuita para uso privado, 50.000 peticiones al mes. Sin ella no se lee nada."
+      },
+      "required": false
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "language",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Language of the feature names, of the widget and of the sentences sent to your scenes. Stop and destination names stay in Danish. Feature names are set when a device is created.",
+        "fr": "Langue des noms de fonctionnalités, du widget et des phrases envoyées à vos scènes. Les noms d'arrêts et de destinations restent en danois. Les noms sont fixés à la création de l'appareil.",
+        "de": "Sprache der Funktionsnamen, des Widgets und der Sätze für deine Szenen. Haltestellen und Ziele bleiben Dänisch. Die Namen werden beim Anlegen des Geräts festgelegt.",
+        "es": "Idioma de los nombres de funciones, del widget y de las frases enviadas a sus escenas. Las paradas y destinos siguen en danés. Los nombres se fijan al crear el dispositivo."
+      },
       "required": false,
-      "default": "celsius",
+      "default": "fr",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "refresh_interval",
+      "type": "select",
+      "label": {
+        "en": "Refresh interval",
+        "fr": "Fréquence de mise à jour",
+        "de": "Aktualisierungsintervall",
+        "es": "Intervalo de actualización"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "One request per watched stop and read, on a quota of 50,000 a month. Between two reads the countdowns go on; reads pause when no departure is near (night).",
+        "fr": "Une requête par arrêt suivi et par lecture, sur un quota de 50 000 par mois. Entre deux lectures, les comptes à rebours continuent ; les lectures s'arrêtent sans départ proche (nuit).",
+        "de": "Eine Anfrage pro Haltestelle und Lesen, bei 50.000 im Monat. Zwischen zwei Lesevorgängen laufen die Countdowns weiter; ohne nahe Abfahrt (nachts) pausiert das Lesen.",
+        "es": "Una petición por parada seguida y lectura, con una cuota de 50.000 al mes. Entre dos lecturas las cuentas atrás siguen; las lecturas se detienen sin salidas próximas (noche)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "300",
+      "options": [
+        {
+          "value": "60",
+          "label": {
+            "en": "1 minute",
+            "fr": "1 minute",
+            "de": "1 Minute",
+            "es": "1 minuto"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "2 minutes",
+            "fr": "2 minutes",
+            "de": "2 Minuten",
+            "es": "2 minutos"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "3 minutes",
+            "fr": "3 minutes",
+            "de": "3 Minuten",
+            "es": "3 minutos"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "5 minutes",
+            "fr": "5 minutes",
+            "de": "5 Minuten",
+            "es": "5 minutos"
+          }
+        },
+        {
+          "value": "600",
+          "label": {
+            "en": "10 minutes",
+            "fr": "10 minutes",
+            "de": "10 Minuten",
+            "es": "10 minutos"
+          }
+        },
+        {
+          "value": "900",
+          "label": {
+            "en": "15 minutes",
+            "fr": "15 minutes",
+            "de": "15 Minuten",
+            "es": "15 minutos"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "search_stops",
+      "label": {
+        "en": "Find a stop",
+        "fr": "Chercher un arrêt",
+        "de": "Haltestelle suchen",
+        "es": "Buscar una parada"
+      },
+      "description": {
+        "en": "Lists the stops matching a name, with their number and transport types.",
+        "fr": "Liste les arrêts qui correspondent à un nom, avec leur numéro et leurs types de transport.",
+        "de": "Listet die Haltestellen zu einem Namen mit Nummer und Verkehrsmitteln auf.",
+        "es": "Muestra las paradas que coinciden con un nombre, con su número y tipos de transporte."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
-          "key": "device",
+          "key": "query",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Stop name",
+            "fr": "Nom de l'arrêt",
+            "de": "Name der Haltestelle",
+            "es": "Nombre de la parada"
+          },
+          "placeholder": {
+            "en": "e.g. Nørreport",
+            "fr": "ex. Nørreport",
+            "de": "z. B. Nørreport",
+            "es": "p. ej. Nørreport"
+          }
+        }
+      ]
+    },
+    {
+      "key": "add_stop",
+      "label": {
+        "en": "Add a stop",
+        "fr": "Ajouter un arrêt",
+        "de": "Haltestelle hinzufügen",
+        "es": "Añadir una parada"
+      },
+      "description": {
+        "en": "Watches the departures of a stop, with optional line, direction and transport type filters.",
+        "fr": "Suit les départs d'un arrêt, avec des filtres facultatifs de ligne, de direction et de type de transport.",
+        "de": "Verfolgt die Abfahrten einer Haltestelle, optional gefiltert nach Linie, Richtung und Verkehrsmittel.",
+        "es": "Sigue las salidas de una parada, con filtros opcionales de línea, dirección y tipo de transporte."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "stop",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Stop name or number",
+            "fr": "Nom ou numéro de l'arrêt",
+            "de": "Name oder Nummer der Haltestelle",
+            "es": "Nombre o número de la parada"
+          },
+          "description": {
+            "en": "The identifier (9192…) is shown by \"Find a stop\": use it when several stops share a name.",
+            "fr": "L'identifiant (9192…) est donné par « Chercher un arrêt » : utilisez-le quand plusieurs arrêts ont le même nom.",
+            "de": "Die Kennung (9192…) zeigt „Haltestelle suchen“: nimm sie, wenn mehrere Haltestellen gleich heißen.",
+            "es": "El identificador (9192…) lo da «Buscar una parada»: úselo cuando varias paradas tienen el mismo nombre."
+          },
+          "placeholder": {
+            "en": "e.g. Nørreport St. or 8600646",
+            "fr": "ex. Nørreport St. ou 8600646",
+            "de": "z. B. Nørreport St. oder 8600646",
+            "es": "p. ej. Nørreport St. o 8600646"
+          }
+        },
+        {
+          "key": "lines",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Lines (empty: all)",
+            "fr": "Lignes (vide : toutes)",
+            "de": "Linien (leer: alle)",
+            "es": "Líneas (vacío: todas)"
+          },
+          "description": {
+            "en": "Separated by commas, as Rejseplanen writes them: 5C, A, M2, IC.",
+            "fr": "Séparées par des virgules, telles que Rejseplanen les écrit : 5C, A, M2, IC.",
+            "de": "Durch Kommas getrennt, wie Rejseplanen sie schreibt: 5C, A, M2, IC.",
+            "es": "Separadas por comas, tal como las escribe Rejseplanen: 5C, A, M2, IC."
+          },
+          "placeholder": {
+            "en": "e.g. 5C, 350S",
+            "fr": "ex. 5C, 350S",
+            "de": "z. B. 5C, 350S",
+            "es": "p. ej. 5C, 350S"
+          }
+        },
+        {
+          "key": "direction",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Direction (empty: all)",
+            "fr": "Direction (vide : toutes)",
+            "de": "Richtung (leer: alle)",
+            "es": "Dirección (vacío: todas)"
+          },
+          "description": {
+            "en": "Part of the destination: Husum, Lufthavnen, København H…",
+            "fr": "Partie de la destination : Husum, Lufthavnen, København H…",
+            "de": "Teil des Ziels: Husum, Lufthavnen, København H…",
+            "es": "Parte del destino: Husum, Lufthavnen, København H…"
+          },
+          "placeholder": {
+            "en": "e.g. Husum",
+            "fr": "ex. Husum",
+            "de": "z. B. Husum",
+            "es": "p. ej. Husum"
+          }
+        },
+        {
+          "key": "types",
+          "type": "multi_select",
+          "required": false,
+          "label": {
+            "en": "Transport types (none: all)",
+            "fr": "Types de transport (aucun : tous)",
+            "de": "Verkehrsmittel (keins: alle)",
+            "es": "Tipos de transporte (ninguno: todos)"
+          },
+          "options": [
+            {
+              "value": "train",
+              "label": {
+                "en": "Train (IC, Lyn, regional, local)",
+                "fr": "Train (IC, Lyn, régional, local)",
+                "de": "Zug (IC, Lyn, Regional, Lokal)",
+                "es": "Tren (IC, Lyn, regional, local)"
+              }
+            },
+            {
+              "value": "s_tog",
+              "label": {
+                "en": "S-tog",
+                "fr": "S-tog",
+                "de": "S-Bahn (S-tog)",
+                "es": "S-tog"
+              }
+            },
+            {
+              "value": "metro",
+              "label": {
+                "en": "Metro",
+                "fr": "Métro",
+                "de": "Metro",
+                "es": "Metro"
+              }
+            },
+            {
+              "value": "light_rail",
+              "label": {
+                "en": "Light rail (letbane)",
+                "fr": "Tramway (letbane)",
+                "de": "Stadtbahn (letbane)",
+                "es": "Tren ligero (letbane)"
+              }
+            },
+            {
+              "value": "bus",
+              "label": {
+                "en": "Bus",
+                "fr": "Bus",
+                "de": "Bus",
+                "es": "Autobús"
+              }
+            },
+            {
+              "value": "ferry",
+              "label": {
+                "en": "Ferry",
+                "fr": "Ferry",
+                "de": "Fähre",
+                "es": "Ferry"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "remove_stop",
+      "label": {
+        "en": "Remove a stop",
+        "fr": "Retirer un arrêt",
+        "de": "Haltestelle entfernen",
+        "es": "Quitar una parada"
+      },
+      "description": {
+        "en": "Stops watching it. Its device stays in Gladys until you delete it.",
+        "fr": "Arrête de le suivre. Son appareil reste dans Gladys jusqu'à ce que vous le supprimiez.",
+        "de": "Beendet die Verfolgung. Das Gerät bleibt in Gladys, bis du es löschst.",
+        "es": "Deja de seguirla. Su dispositivo permanece en Gladys hasta que lo elimine."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Name or identifier",
+            "fr": "Nom ou identifiant",
+            "de": "Name oder Kennung",
+            "es": "Nombre o identificador"
+          },
+          "placeholder": {
+            "en": "e.g. Nørreport St. (5C)",
+            "fr": "ex. Nørreport St. (5C)",
+            "de": "z. B. Nørreport St. (5C)",
+            "es": "p. ej. Nørreport St. (5C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "status",
+      "label": {
+        "en": "Show what is watched",
+        "fr": "Voir ce qui est suivi",
+        "de": "Verfolgte anzeigen",
+        "es": "Ver lo que se sigue"
+      },
+      "description": {
+        "en": "Lists the watched stops, the last read and the requests of the month.",
+        "fr": "Liste les arrêts suivis, la dernière lecture et les requêtes du mois.",
+        "de": "Listet die verfolgten Haltestellen, das letzte Lesen und die Anfragen des Monats auf.",
+        "es": "Muestra las paradas seguidas, la última lectura y las peticiones del mes."
+      },
+      "timeout_seconds": 10
+    }
+  ],
+  "widgets": [
+    {
+      "key": "departures",
+      "label": {
+        "en": "Next departures",
+        "fr": "Prochains départs",
+        "de": "Nächste Abfahrten",
+        "es": "Próximas salidas"
+      },
+      "description": {
+        "en": "The next departures of a watched stop: delays, cancellations and tracks.",
+        "fr": "Les prochains départs d'un arrêt suivi : retards, suppressions et voies.",
+        "de": "Die nächsten Abfahrten einer verfolgten Haltestelle: Verspätungen, Ausfälle, Gleise.",
+        "es": "Las próximas salidas de una parada seguida: retrasos, cancelaciones y vías."
+      },
+      "icon": "clock",
+      "settings": [
+        {
+          "key": "stop",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "show_cancelled",
+          "type": "boolean",
+          "default": true,
+          "label": {
+            "en": "Show cancelled departures",
+            "fr": "Afficher les départs supprimés",
+            "de": "Ausfälle anzeigen",
+            "es": "Mostrar las salidas canceladas"
+          }
+        },
+        {
+          "key": "show_legend",
+          "type": "boolean",
+          "default": true,
+          "label": {
+            "en": "Show the legend",
+            "fr": "Afficher la légende",
+            "de": "Legende anzeigen",
+            "es": "Mostrar la leyenda"
+          }
         }
       ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "departure_soon",
+      "label": {
+        "en": "Time to leave",
+        "fr": "C'est l'heure de partir",
+        "de": "Zeit zu gehen",
+        "es": "Hora de salir"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A departure of a watched stop leaves in the chosen number of minutes: once per departure.",
+        "fr": "Un départ d'un arrêt suivi part dans le nombre de minutes choisi : une fois par départ.",
+        "de": "Eine Abfahrt einer verfolgten Haltestelle fährt in der gewählten Zahl Minuten: einmal pro Abfahrt.",
+        "es": "Una salida de una parada seguida sale en el número de minutos elegido: una vez por salida."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "stop",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "required": true,
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
         },
         {
-          "key": "target",
+          "key": "line",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Line (empty: any)",
+            "fr": "Ligne (vide : toutes)",
+            "de": "Linie (leer: alle)",
+            "es": "Línea (vacío: todas)"
+          },
+          "description": {
+            "en": "As Rejseplanen writes it: 5C, A, M2, 210R (a train: its name, e.g. IC 50141).",
+            "fr": "Telle que Rejseplanen l'écrit : 5C, A, M2, 210R (un train : son nom, ex. IC 50141).",
+            "de": "Wie Rejseplanen sie schreibt: 5C, A, M2, 210R (ein Zug: sein Name, z. B. IC 50141).",
+            "es": "Tal como la escribe Rejseplanen: 5C, A, M2, 210R (un tren: su nombre, p. ej. IC 50141)."
+          },
+          "placeholder": {
+            "en": "e.g. 5C",
+            "fr": "ex. 5C",
+            "de": "z. B. 5C",
+            "es": "p. ej. 5C"
+          }
+        },
+        {
+          "key": "type",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "required": false,
+          "label": {
+            "en": "Transport types (none: all)",
+            "fr": "Types de transport (aucun : tous)",
+            "de": "Verkehrsmittel (keins: alle)",
+            "es": "Tipos de transporte (ninguno: todos)"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "train",
+              "label": {
+                "en": "Train (IC, Lyn, regional, local)",
+                "fr": "Train (IC, Lyn, régional, local)",
+                "de": "Zug (IC, Lyn, Regional, Lokal)",
+                "es": "Tren (IC, Lyn, regional, local)"
+              }
+            },
+            {
+              "value": "s_tog",
+              "label": {
+                "en": "S-tog",
+                "fr": "S-tog",
+                "de": "S-Bahn (S-tog)",
+                "es": "S-tog"
+              }
+            },
+            {
+              "value": "metro",
+              "label": {
+                "en": "Metro",
+                "fr": "Métro",
+                "de": "Metro",
+                "es": "Metro"
+              }
+            },
+            {
+              "value": "light_rail",
+              "label": {
+                "en": "Light rail (letbane)",
+                "fr": "Tramway (letbane)",
+                "de": "Stadtbahn (letbane)",
+                "es": "Tren ligero (letbane)"
+              }
+            },
+            {
+              "value": "bus",
+              "label": {
+                "en": "Bus",
+                "fr": "Bus",
+                "de": "Bus",
+                "es": "Autobús"
+              }
+            },
+            {
+              "value": "ferry",
+              "label": {
+                "en": "Ferry",
+                "fr": "Ferry",
+                "de": "Fähre",
+                "es": "Ferry"
+              }
+            }
+          ]
+        },
+        {
+          "key": "threshold",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "Leaves in",
+            "fr": "Part dans",
+            "de": "Fährt in",
+            "es": "Sale en"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "en": "1 min",
+                "fr": "1 min",
+                "de": "1 Min.",
+                "es": "1 min"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "2 min",
+                "fr": "2 min",
+                "de": "2 Min.",
+                "es": "2 min"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "3 min",
+                "fr": "3 min",
+                "de": "3 Min.",
+                "es": "3 min"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "en": "5 min",
+                "fr": "5 min",
+                "de": "5 Min.",
+                "es": "5 min"
+              }
+            },
+            {
+              "value": "7",
+              "label": {
+                "en": "7 min",
+                "fr": "7 min",
+                "de": "7 Min.",
+                "es": "7 min"
+              }
+            },
+            {
+              "value": "10",
+              "label": {
+                "en": "10 min",
+                "fr": "10 min",
+                "de": "10 Min.",
+                "es": "10 min"
+              }
+            },
+            {
+              "value": "12",
+              "label": {
+                "en": "12 min",
+                "fr": "12 min",
+                "de": "12 Min.",
+                "es": "12 min"
+              }
+            },
+            {
+              "value": "15",
+              "label": {
+                "en": "15 min",
+                "fr": "15 min",
+                "de": "15 Min.",
+                "es": "15 min"
+              }
+            },
+            {
+              "value": "20",
+              "label": {
+                "en": "20 min",
+                "fr": "20 min",
+                "de": "20 Min.",
+                "es": "20 min"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "stop_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "line_name",
+          "type": "string",
+          "label": {
+            "en": "Line name (e.g. Bus 5C)",
+            "fr": "Nom de la ligne (ex. Bus 5C)",
+            "de": "Linienname (z. B. Bus 5C)",
+            "es": "Nombre de la línea (p. ej. Bus 5C)"
+          }
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "label": {
+            "en": "Transport type (train, s_tog, metro, bus…)",
+            "fr": "Type de transport (train, s_tog, metro, bus…)",
+            "de": "Verkehrsmittel (train, s_tog, metro, bus…)",
+            "es": "Tipo de transporte (train, s_tog, metro, bus…)"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "platform",
+          "type": "string",
+          "label": {
+            "en": "Platform",
+            "fr": "Quai",
+            "de": "Gleis/Steig",
+            "es": "Andén"
+          }
+        },
+        {
+          "key": "scheduled_time",
+          "type": "string",
+          "label": {
+            "en": "Scheduled time",
+            "fr": "Heure prévue",
+            "de": "Planmäßige Zeit",
+            "es": "Hora prevista"
+          }
+        },
+        {
+          "key": "expected_time",
+          "type": "string",
+          "label": {
+            "en": "Expected time",
+            "fr": "Heure estimée",
+            "de": "Erwartete Zeit",
+            "es": "Hora estimada"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Leaves in (minutes)",
+            "fr": "Part dans (minutes)",
+            "de": "Fährt in (Minuten)",
+            "es": "Sale en (minutos)"
+          }
+        },
+        {
+          "key": "delay_minutes",
+          "type": "number",
+          "label": {
+            "en": "Delay (minutes)",
+            "fr": "Retard (minutes)",
+            "de": "Verspätung (Minuten)",
+            "es": "Retraso (minutos)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "departure_delayed",
+      "label": {
+        "en": "Departure delayed",
+        "fr": "Départ en retard",
+        "de": "Abfahrt verspätet",
+        "es": "Salida con retraso"
+      },
+      "description": {
+        "en": "A departure of a watched stop is late by the chosen number of minutes or more: once per departure.",
+        "fr": "Un départ d'un arrêt suivi a au moins le retard choisi : une fois par départ.",
+        "de": "Eine Abfahrt einer verfolgten Haltestelle ist mindestens so viele Minuten verspätet: einmal pro Abfahrt.",
+        "es": "Una salida de una parada seguida lleva al menos el retraso elegido: una vez por salida."
+      },
+      "fields": [
+        {
+          "key": "stop",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Line (empty: any)",
+            "fr": "Ligne (vide : toutes)",
+            "de": "Linie (leer: alle)",
+            "es": "Línea (vacío: todas)"
+          },
+          "description": {
+            "en": "As Rejseplanen writes it: 5C, A, M2, 210R (a train: its name, e.g. IC 50141).",
+            "fr": "Telle que Rejseplanen l'écrit : 5C, A, M2, 210R (un train : son nom, ex. IC 50141).",
+            "de": "Wie Rejseplanen sie schreibt: 5C, A, M2, 210R (ein Zug: sein Name, z. B. IC 50141).",
+            "es": "Tal como la escribe Rejseplanen: 5C, A, M2, 210R (un tren: su nombre, p. ej. IC 50141)."
+          },
+          "placeholder": {
+            "en": "e.g. 5C",
+            "fr": "ex. 5C",
+            "de": "z. B. 5C",
+            "es": "p. ej. 5C"
+          }
+        },
+        {
+          "key": "type",
+          "type": "multi_select",
+          "required": false,
+          "label": {
+            "en": "Transport types (none: all)",
+            "fr": "Types de transport (aucun : tous)",
+            "de": "Verkehrsmittel (keins: alle)",
+            "es": "Tipos de transporte (ninguno: todos)"
+          },
+          "options": [
+            {
+              "value": "train",
+              "label": {
+                "en": "Train (IC, Lyn, regional, local)",
+                "fr": "Train (IC, Lyn, régional, local)",
+                "de": "Zug (IC, Lyn, Regional, Lokal)",
+                "es": "Tren (IC, Lyn, regional, local)"
+              }
+            },
+            {
+              "value": "s_tog",
+              "label": {
+                "en": "S-tog",
+                "fr": "S-tog",
+                "de": "S-Bahn (S-tog)",
+                "es": "S-tog"
+              }
+            },
+            {
+              "value": "metro",
+              "label": {
+                "en": "Metro",
+                "fr": "Métro",
+                "de": "Metro",
+                "es": "Metro"
+              }
+            },
+            {
+              "value": "light_rail",
+              "label": {
+                "en": "Light rail (letbane)",
+                "fr": "Tramway (letbane)",
+                "de": "Stadtbahn (letbane)",
+                "es": "Tren ligero (letbane)"
+              }
+            },
+            {
+              "value": "bus",
+              "label": {
+                "en": "Bus",
+                "fr": "Bus",
+                "de": "Bus",
+                "es": "Autobús"
+              }
+            },
+            {
+              "value": "ferry",
+              "label": {
+                "en": "Ferry",
+                "fr": "Ferry",
+                "de": "Fähre",
+                "es": "Ferry"
+              }
+            }
+          ]
+        },
+        {
+          "key": "threshold",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "Late by at least",
+            "fr": "Retard d'au moins",
+            "de": "Verspätung mindestens",
+            "es": "Retraso de al menos"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "en": "1 min",
+                "fr": "1 min",
+                "de": "1 Min.",
+                "es": "1 min"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "2 min",
+                "fr": "2 min",
+                "de": "2 Min.",
+                "es": "2 min"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "3 min",
+                "fr": "3 min",
+                "de": "3 Min.",
+                "es": "3 min"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "en": "5 min",
+                "fr": "5 min",
+                "de": "5 Min.",
+                "es": "5 min"
+              }
+            },
+            {
+              "value": "10",
+              "label": {
+                "en": "10 min",
+                "fr": "10 min",
+                "de": "10 Min.",
+                "es": "10 min"
+              }
+            },
+            {
+              "value": "15",
+              "label": {
+                "en": "15 min",
+                "fr": "15 min",
+                "de": "15 Min.",
+                "es": "15 min"
+              }
+            },
+            {
+              "value": "20",
+              "label": {
+                "en": "20 min",
+                "fr": "20 min",
+                "de": "20 Min.",
+                "es": "20 min"
+              }
+            },
+            {
+              "value": "30",
+              "label": {
+                "en": "30 min",
+                "fr": "30 min",
+                "de": "30 Min.",
+                "es": "30 min"
+              }
+            },
+            {
+              "value": "60",
+              "label": {
+                "en": "60 min",
+                "fr": "60 min",
+                "de": "60 Min.",
+                "es": "60 min"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "stop_name",
+          "type": "string",
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "line_name",
+          "type": "string",
+          "label": {
+            "en": "Line name (e.g. Bus 5C)",
+            "fr": "Nom de la ligne (ex. Bus 5C)",
+            "de": "Linienname (z. B. Bus 5C)",
+            "es": "Nombre de la línea (p. ej. Bus 5C)"
+          }
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "label": {
+            "en": "Transport type (train, s_tog, metro, bus…)",
+            "fr": "Type de transport (train, s_tog, metro, bus…)",
+            "de": "Verkehrsmittel (train, s_tog, metro, bus…)",
+            "es": "Tipo de transporte (train, s_tog, metro, bus…)"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "platform",
+          "type": "string",
+          "label": {
+            "en": "Platform",
+            "fr": "Quai",
+            "de": "Gleis/Steig",
+            "es": "Andén"
+          }
+        },
+        {
+          "key": "scheduled_time",
+          "type": "string",
+          "label": {
+            "en": "Scheduled time",
+            "fr": "Heure prévue",
+            "de": "Planmäßige Zeit",
+            "es": "Hora prevista"
+          }
+        },
+        {
+          "key": "expected_time",
+          "type": "string",
+          "label": {
+            "en": "Expected time",
+            "fr": "Heure estimée",
+            "de": "Erwartete Zeit",
+            "es": "Hora estimada"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Leaves in (minutes)",
+            "fr": "Part dans (minutes)",
+            "de": "Fährt in (Minuten)",
+            "es": "Sale en (minutos)"
+          }
+        },
+        {
+          "key": "delay_minutes",
+          "type": "number",
+          "label": {
+            "en": "Delay (minutes)",
+            "fr": "Retard (minutes)",
+            "de": "Verspätung (Minuten)",
+            "es": "Retraso (minutos)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "departure_cancelled",
+      "label": {
+        "en": "Departure cancelled",
+        "fr": "Départ supprimé",
+        "de": "Abfahrt fällt aus",
+        "es": "Salida cancelada"
+      },
+      "description": {
+        "en": "A departure of a watched stop is cancelled, in the hour read.",
+        "fr": "Un départ d'un arrêt suivi est supprimé, dans l'heure lue.",
+        "de": "Eine Abfahrt einer verfolgten Haltestelle fällt aus, in der gelesenen Stunde.",
+        "es": "Una salida de una parada seguida se cancela, en la hora leída."
+      },
+      "fields": [
+        {
+          "key": "stop",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Line (empty: any)",
+            "fr": "Ligne (vide : toutes)",
+            "de": "Linie (leer: alle)",
+            "es": "Línea (vacío: todas)"
+          },
+          "description": {
+            "en": "As Rejseplanen writes it: 5C, A, M2, 210R (a train: its name, e.g. IC 50141).",
+            "fr": "Telle que Rejseplanen l'écrit : 5C, A, M2, 210R (un train : son nom, ex. IC 50141).",
+            "de": "Wie Rejseplanen sie schreibt: 5C, A, M2, 210R (ein Zug: sein Name, z. B. IC 50141).",
+            "es": "Tal como la escribe Rejseplanen: 5C, A, M2, 210R (un tren: su nombre, p. ej. IC 50141)."
+          },
+          "placeholder": {
+            "en": "e.g. 5C",
+            "fr": "ex. 5C",
+            "de": "z. B. 5C",
+            "es": "p. ej. 5C"
+          }
+        },
+        {
+          "key": "type",
+          "type": "multi_select",
+          "required": false,
+          "label": {
+            "en": "Transport types (none: all)",
+            "fr": "Types de transport (aucun : tous)",
+            "de": "Verkehrsmittel (keins: alle)",
+            "es": "Tipos de transporte (ninguno: todos)"
+          },
+          "options": [
+            {
+              "value": "train",
+              "label": {
+                "en": "Train (IC, Lyn, regional, local)",
+                "fr": "Train (IC, Lyn, régional, local)",
+                "de": "Zug (IC, Lyn, Regional, Lokal)",
+                "es": "Tren (IC, Lyn, regional, local)"
+              }
+            },
+            {
+              "value": "s_tog",
+              "label": {
+                "en": "S-tog",
+                "fr": "S-tog",
+                "de": "S-Bahn (S-tog)",
+                "es": "S-tog"
+              }
+            },
+            {
+              "value": "metro",
+              "label": {
+                "en": "Metro",
+                "fr": "Métro",
+                "de": "Metro",
+                "es": "Metro"
+              }
+            },
+            {
+              "value": "light_rail",
+              "label": {
+                "en": "Light rail (letbane)",
+                "fr": "Tramway (letbane)",
+                "de": "Stadtbahn (letbane)",
+                "es": "Tren ligero (letbane)"
+              }
+            },
+            {
+              "value": "bus",
+              "label": {
+                "en": "Bus",
+                "fr": "Bus",
+                "de": "Bus",
+                "es": "Autobús"
+              }
+            },
+            {
+              "value": "ferry",
+              "label": {
+                "en": "Ferry",
+                "fr": "Ferry",
+                "de": "Fähre",
+                "es": "Ferry"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "stop_name",
+          "type": "string",
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "line_name",
+          "type": "string",
+          "label": {
+            "en": "Line name (e.g. Bus 5C)",
+            "fr": "Nom de la ligne (ex. Bus 5C)",
+            "de": "Linienname (z. B. Bus 5C)",
+            "es": "Nombre de la línea (p. ej. Bus 5C)"
+          }
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "label": {
+            "en": "Transport type (train, s_tog, metro, bus…)",
+            "fr": "Type de transport (train, s_tog, metro, bus…)",
+            "de": "Verkehrsmittel (train, s_tog, metro, bus…)",
+            "es": "Tipo de transporte (train, s_tog, metro, bus…)"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "platform",
+          "type": "string",
+          "label": {
+            "en": "Platform",
+            "fr": "Quai",
+            "de": "Gleis/Steig",
+            "es": "Andén"
+          }
+        },
+        {
+          "key": "scheduled_time",
+          "type": "string",
+          "label": {
+            "en": "Scheduled time",
+            "fr": "Heure prévue",
+            "de": "Planmäßige Zeit",
+            "es": "Hora prevista"
+          }
+        },
+        {
+          "key": "expected_time",
+          "type": "string",
+          "label": {
+            "en": "Expected time",
+            "fr": "Heure estimée",
+            "de": "Erwartete Zeit",
+            "es": "Hora estimada"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Leaves in (minutes)",
+            "fr": "Part dans (minutes)",
+            "de": "Fährt in (Minuten)",
+            "es": "Sale en (minutos)"
+          }
+        },
+        {
+          "key": "delay_minutes",
+          "type": "number",
+          "label": {
+            "en": "Delay (minutes)",
+            "fr": "Retard (minutes)",
+            "de": "Verspätung (Minuten)",
+            "es": "Retraso (minutos)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_next_departures",
+      "label": {
+        "en": "Read the next SL departures",
+        "fr": "Lire les prochains départs SL",
+        "de": "Nächste SL-Abfahrten lesen",
+        "es": "Leer las próximas salidas de SL"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "The next departures of a watched stop, with a sentence ready to send: \"Metro 17 to Åkeshov at Slussen: in 3 and 8 min\".",
+        "fr": "Les prochains départs d'un arrêt suivi, avec une phrase prête à envoyer : « Métro 17 vers Åkeshov à Slussen : dans 3 et 8 min ».",
+        "de": "Die nächsten Abfahrten einer verfolgten Haltestelle, mit einem fertigen Satz: „U-Bahn 17 nach Åkeshov ab Slussen: in 3 und 8 Min.“",
+        "es": "Las próximas salidas de una parada seguida, con una frase lista: «Metro 17 hacia Åkeshov en Slussen: en 3 y 8 min»."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "stop",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Line (empty: any)",
+            "fr": "Ligne (vide : toutes)",
+            "de": "Linie (leer: alle)",
+            "es": "Línea (vacío: todas)"
+          },
+          "description": {
+            "en": "As Rejseplanen writes it: 5C, A, M2, 210R (a train: its name, e.g. IC 50141).",
+            "fr": "Telle que Rejseplanen l'écrit : 5C, A, M2, 210R (un train : son nom, ex. IC 50141).",
+            "de": "Wie Rejseplanen sie schreibt: 5C, A, M2, 210R (ein Zug: sein Name, z. B. IC 50141).",
+            "es": "Tal como la escribe Rejseplanen: 5C, A, M2, 210R (un tren: su nombre, p. ej. IC 50141)."
+          },
+          "placeholder": {
+            "en": "e.g. 5C",
+            "fr": "ex. 5C",
+            "de": "z. B. 5C",
+            "es": "p. ej. 5C"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "sentence",
+          "type": "string",
+          "label": {
+            "en": "Sentence",
+            "fr": "Phrase",
+            "de": "Satz",
+            "es": "Frase"
+          }
+        },
+        {
+          "key": "stop_name",
+          "type": "string",
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line of the next departure",
+            "fr": "Ligne du prochain départ",
+            "de": "Linie der nächsten Abfahrt",
+            "es": "Línea de la próxima salida"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes to wait",
+            "fr": "Minutes à attendre",
+            "de": "Wartezeit (Minuten)",
+            "es": "Minutos de espera"
+          }
+        },
+        {
+          "key": "following_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes to the following one",
+            "fr": "Minutes jusqu'au suivant",
+            "de": "Minuten bis zur übernächsten",
+            "es": "Minutos hasta la siguiente"
+          }
+        },
+        {
+          "key": "delay_minutes",
+          "type": "number",
+          "label": {
+            "en": "Delay (minutes)",
+            "fr": "Retard (minutes)",
+            "de": "Verspätung (Minuten)",
+            "es": "Retraso (minutos)"
+          }
+        },
+        {
+          "key": "expected_time",
+          "type": "string",
+          "label": {
+            "en": "Expected time",
+            "fr": "Heure estimée",
+            "de": "Erwartete Zeit",
+            "es": "Hora estimada"
+          }
+        },
+        {
+          "key": "platform",
+          "type": "string",
+          "label": {
+            "en": "Platform",
+            "fr": "Quai",
+            "de": "Gleis/Steig",
+            "es": "Andén"
+          }
+        },
+        {
+          "key": "realtime",
+          "type": "number",
+          "label": {
+            "en": "Real time (1 = yes, 0 = timetable)",
+            "fr": "Temps réel (1 = oui, 0 = horaire)",
+            "de": "Echtzeit (1 = ja, 0 = Fahrplan)",
+            "es": "Tiempo real (1 = sí, 0 = horario)"
+          }
+        },
+        {
+          "key": "cancelled",
+          "type": "number",
+          "label": {
+            "en": "Cancelled departures in the hour",
+            "fr": "Départs supprimés dans l'heure",
+            "de": "Ausfälle in der Stunde",
+            "es": "Salidas canceladas en la hora"
+          }
         }
       ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
     }
   ]
 }

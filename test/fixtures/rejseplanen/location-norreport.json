@@ -1,0 +1,79 @@
+{
+  "stopLocationOrCoordLocation": [
+    {
+      "StopLocation": {
+        "productAtStop": [
+          {
+            "icon": {
+              "res": "prod_stog"
+            },
+            "name": "S-Tog",
+            "cls": "16"
+          },
+          {
+            "icon": {
+              "res": "prod_metro"
+            },
+            "name": "Metro",
+            "cls": "1024"
+          },
+          {
+            "icon": {
+              "res": "prod_ic"
+            },
+            "name": "Re",
+            "cls": "4"
+          }
+        ],
+        "timezoneOffset": 120,
+        "id": "A=1@O=Nørreport St.@X=12571708@Y=55683683@U=86@L=8600646@B=1@p=1747907666@",
+        "extId": "8600646",
+        "isMainMast": true,
+        "name": "Nørreport St.",
+        "lon": 12.571708,
+        "lat": 55.683683,
+        "weight": 30000,
+        "products": 1044
+      }
+    },
+    {
+      "StopLocation": {
+        "productAtStop": [
+          {
+            "icon": {
+              "res": "prod_bus"
+            },
+            "name": "Bus",
+            "cls": "32"
+          },
+          {
+            "icon": {
+              "res": "prod_bus"
+            },
+            "name": "S-Bus",
+            "cls": "64"
+          }
+        ],
+        "timezoneOffset": 120,
+        "id": "A=1@O=Nørreport St. (Nørre Voldgade)@X=12571000@Y=55683000@U=86@L=1550@B=1@p=1747907666@",
+        "extId": "1550",
+        "name": "Nørreport St. (Nørre Voldgade)",
+        "lon": 12.571,
+        "lat": 55.683,
+        "weight": 9000,
+        "products": 96
+      }
+    }
+  ],
+  "TechnicalMessages": {
+    "TechnicalMessage": [
+      {
+        "value": "2025-05-23 11:12:50",
+        "key": "requestTime"
+      }
+    ]
+  },
+  "serverVersion": "2.49.1",
+  "dialectVersion": "2.45-Rejseplanen",
+  "requestId": "synthetic0000002"
+}
