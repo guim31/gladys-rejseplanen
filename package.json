@@ -1,8 +1,8 @@
 {
-  "name": "gladys-integration-template-js",
+  "name": "gladys-rejseplanen",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Rejseplanen (Danish public transport) next departures, delays and cancellations in Gladys Assistant.",
   "type": "module",
   "main": "index.js",
   "scripts": {

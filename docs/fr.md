@@ -1,67 +1,181 @@
-# Template de démonstration
+# Rejseplanen
 
-Ceci est la documentation utilisateur de l'intégration. Gladys ré-héberge ce
-fichier et affiche un lien **Documentation** permanent vers lui dans l'écran
-de configuration (dans la langue de l'utilisateur, avec l'anglais en repli) —
-c'est au moment de configurer que l'utilisateur en a le plus besoin. Gardez
-les courtes indications d'accueil dans les blocs `section` du `config_schema`
-du manifest ; mettez ici le pas-à-pas détaillé (captures d'écran, dépannage…).
+Les prochains départs de vos arrêts danois dans Gladys : bus, S-tog, métro, trains, tramway et
+ferries, avec retards, voies et suppressions, en temps réel.
+
+Les données viennent de **Rejseplanen**, le calculateur d'itinéraires danois de tous les opérateurs
+(DSB, Movia, Metroselskabet, Midttrafik, ferries…), par son **API 2.0** officielle. Elle demande une
+**clé personnelle gratuite** (`accessId`), à demander à Rejseplanen Labs. L'ancienne API sans clé
+(`xmlopen.rejseplanen.dk`) est arrêtée. Cette intégration n'est pas affiliée à Rejseplanen.
+
+**Développée sans clé Rejseplanen : vos retours sont les bienvenus.** Elle a été testée contre un
+faux serveur fidèle (vraies réponses de Rejseplanen et documentation HAFAS), pas contre l'API réelle.
 
 ## Ce que vous obtenez
 
-Six appareils de démonstration apparaissent après l'installation : une
-station météo (vraies données Open-Meteo), un interrupteur, une lampe
-variable, une prise connectée avec mesure de puissance, un détecteur de
-mouvement et une caméra.
+- **Un appareil par arrêt suivi** (filtrable par lignes, direction ou types de transport) : prochain
+  départ et départ suivant (minutes), retard du prochain départ (minutes), sa ligne et sa destination
+  (texte), sa voie (texte) et le nombre de départs supprimés dans l'heure.
+- **Un widget de tableau de bord** avec les prochains départs d'un arrêt : heure, minutes, retard,
+  voie, départs supprimés en rouge.
+- **Trois déclencheurs de scène** : c'est l'heure de partir, départ en retard, départ supprimé.
+- **Une action de scène** qui lit les prochains départs d'un arrêt, avec une phrase prête à envoyer
+  par message ou sur une enceinte.
+
+## Prérequis
+
+- Gladys Assistant 5.3.0 ou plus récent.
+- Une clé API Rejseplanen gratuite (`accessId`), voir ci-dessous.
+- Un accès à Internet depuis la machine de Gladys (l'intégration appelle `www.rejseplanen.dk`).
+
+## Installation
+
+1. Dans Gladys, ouvrez **Intégrations → Installer depuis GitHub**.
+2. Collez `https://github.com/guim31/gladys-rejseplanen` et installez.
+3. Ouvrez l'onglet **Configuration** de l'intégration.
 
 ## Configuration
 
-1. Ouvrez l'onglet **Configuration** de l'intégration.
-2. Renseignez la **latitude** et la **longitude** que la station météo de
-   démonstration doit observer (Paris par défaut), et choisissez votre unité
-   de température. L'**intervalle de rafraîchissement** règle la fréquence
-   de lecture de la station météo et de la puissance de la prise : toutes
-   les 5 minutes par défaut, toutes les minutes au plus.
-3. Enregistrez : les appareils apparaissent dans l'onglet **Découverte**,
-   prêts à être ajoutés.
+### Obtenir une clé
 
-Le réglage **Préférer la connexion locale** pilote la prise de
-démonstration : elle affiche en badge le canal réellement utilisé (local ou
-cloud), avec un point orange quand elle fonctionne en mode dégradé (local
-refusé, bascule cloud).
+1. Ouvrez [Rejseplanen Labs](https://labs.rejseplanen.dk) et remplissez le formulaire de demande de
+   clé API 2.0 (gratuite pour un usage privé, non commercial).
+2. Rejseplanen vous envoie la clé (`accessId`) par e-mail.
+3. Collez-la dans **Clé API Rejseplanen (accessId)** et enregistrez.
 
-## Actions
+### Réglages
 
-- **Tester le fournisseur météo** — effectue une requête en direct vers
-  Open-Meteo et affiche la température et l'humidité actuelles sous le
-  bouton.
-- **Identifier un appareil** — choisissez un de vos appareils dans la liste
-  et il se signale (la lampe de démonstration « clignote » dans les logs).
+- **Langue des textes** : langue des noms de fonctionnalités (fixés à la création de l'appareil), du
+  widget et des phrases des scènes. Les noms d'arrêts et de destinations restent en danois.
+- **Fréquence de mise à jour** : 1, 2, 3, 5 (par défaut), 10 ou 15 minutes. Chaque lecture coûte une
+  requête par arrêt suivi. Entre deux lectures, les comptes à rebours continuent d'après les heures
+  prévues.
 
-## Scènes
+### Ajouter un arrêt
 
-L'intégration ajoute ses propres cartes à l'éditeur de scènes (Gladys 5.1
-ou plus récent), dans la catégorie **Intégrations** :
+1. **Chercher un arrêt** : tapez un nom (`Nørreport`, `Aarhus H`…). La réponse liste les arrêts
+   correspondants avec leurs types de transport et leur numéro, par exemple
+   `Nørreport St. · Train, S-tog, Métro [8600646]`.
+2. **Ajouter un arrêt** : tapez le numéro (ou le nom exact s'il est unique). Filtres facultatifs :
+   - **Lignes** : `5C, 350S` ne garde que ces lignes, telles que Rejseplanen les écrit (`A`, `M2`,
+     `210R`, ou `IC` pour tous les trains InterCity). Elles sont vérifiées sur les 12 prochaines
+     heures.
+   - **Direction** : `Husum` ne garde que les départs dont la destination contient ce texte (accents
+     et casse ignorés), vérifiée sur les 12 prochaines heures.
+   - **Types de transport** : train, S-tog, métro, tramway, bus, ferry ; aucun coché, tous.
+3. Ouvrez l'onglet **Découverte** et ajoutez l'appareil à Gladys.
 
-- **Mouvement détecté** (déclencheur) — lance la scène quand un détecteur
-  de démonstration voit bouger quelque chose. Choisissez éventuellement le
-  détecteur et ce qui a bougé (personne, animal) ; laissés vides, toute
-  détection correspond. Les actions suivantes peuvent lire ce qui a bougé
-  avec `{{triggerEvent.data.target}}`.
-- **Identifier un appareil** (action) — fait se signaler l'appareil choisi.
-  Elle indique si l'appareil a pu se signaler, pour que les actions
-  suivantes puissent en dépendre.
+Le même arrêt avec d'autres filtres donne un autre appareil : ajoutez Nørreport vers Lufthavnen et
+vers Vanløse pour suivre les deux sens. Jusqu'à 10 arrêts peuvent être suivis.
 
-## Tableau de bord
+### Retirer un arrêt, voir l'état
 
-Ajoutez le widget **État de la démo** à un tableau de bord : il affiche en
-direct la température de la station météo et la puissance de la prise du
-bureau, la connexion utilisée par la prise (en orange si dégradée) et la
-position observée. Son bouton **Identifier la lampe** fait se signaler la
-lampe de démonstration.
+- **Retirer un arrêt** : tapez son nom tel qu'affiché par l'état (`Nørreport St. (5C · Bus)`) ou
+  son numéro. Son appareil reste dans Gladys jusqu'à ce que vous le supprimiez.
+- **Voir ce qui est suivi** : les arrêts, si leur appareil existe, la dernière lecture, la pause
+  quand aucun départ n'est proche, la dernière erreur et les requêtes du mois.
+
+## Appareils
+
+| Fonctionnalité       | Type        | Contenu                                                         |
+| -------------------- | ----------- | --------------------------------------------------------------- |
+| Prochain départ      | durée (min) | minutes avant le prochain départ maintenu (0 = part maintenant) |
+| Départ suivant       | durée (min) | minutes avant le suivant                                        |
+| Retard               | durée (min) | retard du prochain départ (0 à l'heure ou en avance)            |
+| Ligne et destination | texte       | `Bus 5C → Husum Torv`                                           |
+| Voie                 | texte       | `Voie 3`, ou `—` quand Rejseplanen n'en donne pas (bus)         |
+| Départs supprimés    | compteur    | départs supprimés dans l'heure (gardés par les filtres)         |
+
+Les départs supprimés sont sautés par les comptes à rebours. Sans départ annoncé, les comptes à
+rebours affichent 1440 minutes. Seuls les départs gardés par les filtres comptent.
+
+## Widget du tableau de bord
+
+**Prochains départs** : choisissez un arrêt. Le widget affiche ses huit prochains départs (ligne,
+destination, heure prévue, minutes, retard, voie) : vert en temps réel, orange à partir de deux
+minutes de retard, rouge si supprimé, gris pour un horaire théorique. Le titre est le nom donné à
+l'appareil dans Gladys. Deux réglages masquent les départs supprimés et la légende.
+
+## Déclencheurs de scène
+
+Chaque déclencheur peut être limité à un arrêt, à une ligne (exactement telle que Rejseplanen l'écrit, majuscules comprises : `5C`,
+`A`, `M2` ; un train se reconnaît à son nom, `IC 50141`) et à des types de transport.
+
+- **C'est l'heure de partir** : un départ part dans le nombre de minutes choisi (1 à 20). Une fois
+  par départ, quand son compte à rebours atteint ce nombre. Un départ vu pour la première fois dans
+  la fenêtre ne déclenche pas.
+- **Départ en retard** : un départ a au moins le nombre de minutes de retard choisi (1 à 60). Une
+  fois par départ et par seuil.
+- **Départ supprimé** : un départ est supprimé. Une fois par départ.
+
+Variables transmises à la scène : arrêt, ligne, nom de la ligne (`Bus 5C`), type de transport
+(`train`, `s_tog`, `metro`, `light_rail`, `bus`, `ferry`), destination, voie, heures prévue et
+estimée, minutes, retard. Ce qui est déjà là au démarrage de l'intégration n'est pas annoncé ; une
+suppression déjà annoncée ne l'est pas de nouveau après un redémarrage.
+
+## Actions de scène
+
+**Lire les prochains départs** : choisissez un arrêt, et facultativement une ligne. Sorties : une
+phrase (`Bus 5C vers Husum Torv à Nørreport St. : dans 6 et 9 min (4 min de retard)`), l'arrêt, la
+ligne, la destination, les minutes d'attente, les minutes jusqu'au suivant, le retard, l'heure
+estimée, la voie, le temps réel (1/0) et le nombre de départs supprimés. La phrase suit la langue de
+la configuration.
+
+## Exemples de scènes
+
+- **Partir pour le S-tog** : déclencheur « C'est l'heure de partir », arrêt Nørreport St. (A), 7 min
+  → envoyer « Votre S-tog part dans {{minutes}} min, voie {{platform}} » et faire clignoter l'entrée.
+- **Point du matin** : à 7 h en semaine, action « Lire les prochains départs » → envoyer sa phrase à
+  l'enceinte de la cuisine.
+- **Prévenir d'un train supprimé** : déclencheur « Départ supprimé », arrêt Roskilde St., type train
+  → envoyer un message avec la destination et l'heure prévue.
+
+## Données, actualisation et quotas
+
+Une clé Rejseplanen privée donne droit à **50 000 requêtes par mois**. L'intégration les économise :
+
+- seuls les appareils créés dans Gladys sont lus, une requête par arrêt distinct et par lecture (deux
+  suivis du même arrêt la partagent), sur une fenêtre d'une heure ;
+- entre deux lectures, un tic toutes les 30 secondes fait vieillir le tableau (comptes à rebours,
+  « heure de partir ») sans aucune requête ;
+- quand aucun arrêt suivi n'a de départ dans les 30 minutes (la nuit, une ligne calme), les lectures
+  s'arrêtent jusqu'à 25 minutes avant le premier, ou 30 minutes quand rien n'est annoncé ;
+- une réponse de quota (HTTP 429) suspend les lectures 15 minutes ; une clé refusée les arrête
+  jusqu'à ce qu'elle change ; le widget et l'action de scène ne déclenchent jamais de lecture ;
+- chercher ou ajouter un arrêt coûte une requête chacun (l'ajout lit 12 heures pour vérifier les
+  filtres).
+
+Un arrêt lu toutes les 5 minutes, jour et nuit, fait environ 8 600 requêtes par mois ; chaque
+minute, environ 43 000. L'état affiche les requêtes comptées ce mois-ci. Les départs sont en temps
+réel quand le véhicule est suivi par Rejseplanen, sinon à l'horaire théorique.
 
 ## Dépannage
 
-L'intégration journalise tout ce qu'elle fait : consultez les logs de
-l'intégration depuis l'interface Gladys (ou `docker logs` sur l'hôte) avec
-`LOG_LEVEL=debug` pour le détail complet.
+- **« Saisissez votre clé API Rejseplanen »** : collez la clé reçue de Rejseplanen Labs dans la
+  configuration.
+- **« Rejseplanen refuse la clé API »** : vérifiez la clé (sans espace, en entier) ; rien n'est lu
+  tant qu'elle ne change pas.
+- **« Quota Rejseplanen atteint »** : lisez moins souvent ou suivez moins d'arrêts ; les lectures
+  reprennent après 15 minutes.
+- **Aucun appareil dans Découverte** : ajoutez d'abord l'arrêt, avec « Ajouter un arrêt ».
+- **Un filtre de ligne est refusé** : la réponse liste les lignes vues à l'arrêt dans les 12
+  heures ; tapez la ligne telle qu'elle y est écrite.
+- **Plusieurs arrêts ont le même nom** (la gare et ses arrêts de bus, `Roskilde St.`) : utilisez le
+  numéro affiché par « Chercher un arrêt ».
+- **Un déclencheur ne se déclenche pas** : vérifiez la ligne (telle que Rejseplanen l'écrit) et que
+  l'appareil existe dans Gladys : seuls les appareils créés sont lus.
+
+## Limites
+
+- Développée sans clé Rejseplanen et sans vivre au Danemark : vos retours sont les bienvenus.
+- Les noms de fonctionnalités sont fixés à la création de l'appareil.
+- Entre deux lectures, un nouveau retard ou une suppression n'apparaît qu'à la lecture suivante.
+- Les messages de trafic de Rejseplanen ne sont pas lus.
+- Les noms d'arrêts et de destinations sont en danois, tels que Rejseplanen les écrit.
+
+## Crédits
+
+Données : API 2.0 de [Rejseplanen](https://www.rejseplanen.dk). Vraies réponses des tests tirées de
+[pyRejseplan](https://github.com/Jawar19/pyRejseplan) (MIT, Jawar19), la bibliothèque de
+l'intégration Rejseplanen de Home Assistant. Inspirée de cette intégration et de
+`gladys-sl-stockholm`.

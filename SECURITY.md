@@ -30,6 +30,14 @@ Gladys before reporting a problem.
 
 In scope: the code of this repository and the Docker image it publishes.
 
+The integration stores one secret, the Rejseplanen API key (`accessId`), in the
+Gladys configuration (a `secret` field, never shown back in the interface). It
+sends it only to `www.rejseplanen.dk` over HTTPS, in the query string the API
+requires, and never writes it to a log, an error message or `/data`. It writes
+a single file, `/data/watch.json`: the watched stops and their filters, the
+cancellations already announced to the scenes (forgotten after 48 hours) and
+the request counter of the month. It opens no port.
+
 Out of scope: Gladys Assistant itself (see its
 [security policy](https://github.com/GladysAssistant/Gladys/security/policy)),
-and the third-party services and devices the integration talks to.
+and the Rejseplanen service the integration talks to.

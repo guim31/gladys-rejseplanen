@@ -16,8 +16,8 @@ its only runtime dependency. It started from the official JavaScript template.
 ```bash
 npm install
 npm test                                  # node --test, the built-in runner
-node --test test/devices.test.js          # one file
-node --test --test-name-pattern "plug"    # tests whose name matches
+node --test test/service.test.js          # one file
+node --test --test-name-pattern "quota"   # tests whose name matches
 npm run lint                              # ESLint
 npm run format:check                      # Prettier, as the CI runs it
 npm run format                            # Prettier, fix in place
@@ -32,15 +32,19 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+src/app.js                        registers every handler on the SDK (actions, scenes, widget)
+src/rejseplanen.js                Rejseplanen API 2.0 client (location.name, departureBoard)
+src/departures.js                 parsing: Danish times, delays, tracks, types, filters
+src/service.js                    watches, /data, timers (reads and ticks), states, triggers
+src/devices.js                    the stop device and its states
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/messages.js                   every text, in en/fr/de/es
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
+src/store.js                      /data/watch.json, atomic and coalesced writes
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and a fake Rejseplanen
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 
@@ -58,7 +62,7 @@ test/                             node --test, against the SDK's fake Gladys (in
   one, `0`/`0` for a feature without a range (text, image...). A missing one
   can pass the publication on a core that does not check it, then fail when
   the user clicks "Add" (HTTP 422 `t_device_feature.min cannot be null`). The
-  SDK's fake Gladys refuses it on publication, and `test/devices.test.js`
+  SDK's fake Gladys refuses it on publication, and `test/gladys-rules.test.js`
   checks them.
 - **The container rootfs is read-only.** Write only under `/data`, the one
   writable volume. Never log tokens, passwords or API keys.
@@ -259,3 +263,33 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
 - Docs `en`, `fr`, `de`, `es` avec les mêmes sections.
 - Chauffe, ouverture, sécurité : ne rien rendre pilotable « comme un thermostat » ou par un assistant
   vocal quand une erreur serait dangereuse (leçon d'OctoPrint).
+
+## Rejseplanen (propre à cette intégration)
+
+- **API 2.0** (HAFAS ReST, `https://www.rejseplanen.dk/api/`), réponses en JSON avec `format=json`,
+  clé `accessId` gratuite (Rejseplanen Labs, 50 000 requêtes par mois pour un usage privé). L'ancienne
+  API sans clé `xmlopen.rejseplanen.dk` est arrêtée. La clé passe dans l'URL : ne jamais journaliser
+  une URL, les erreurs ne nomment que l'hôte.
+- Services utilisés : `location.name?input=…&type=S&maxNo=8` (recherche, `extId` = numéro d'arrêt,
+  parfois court : `6555`) et `departureBoard?id=<extId>&duration=60` (une heure, sans
+  `maxJourneys` : HAFAS rend tout ce qui part dans la fenêtre). `multiDepartureBoard` existe mais
+  rattache mal les départs des sous-arrêts : une requête par arrêt distinct.
+- **Heures en heure danoise sans décalage** (`date` `2025-05-23`, `time` `11:10:00`, `rtTime`,
+  `rtDate`) : conversion par `Europe/Copenhagen` (`parseDkTime`), indépendante du `TZ` de Gladys.
+- Erreurs HAFAS dans le corps `{ errorCode, errorText }` : `API_AUTH` (clé refusée, **401 vérifié
+  le 06/12/2026 sur l'API réelle**, et son `errorText` recopie la clé : ne jamais le journaliser),
+  `API_QUOTA` (429, parfois 200), `SVC_LOC*` (arrêt inconnu), `SVC_NO_RESULT` (= tableau vide, pas
+  une erreur). Une liste HAFAS absente veut dire vide, un seul élément peut être un objet (`asList`).
+- Produits : `ProductAtStop.cls` est un bit (1 IC, 2 ICL, 4 Re, 8 autres trains, 16 S-tog, 32 bus,
+  64 bus express, 128 bus de nuit, 256 bus à la demande, 512 ferry, 1024 métro, 2048 letbane,
+  4096 avion). `line` absent pour les trains : le nom (`Re 54541`) sert de ligne.
+- **Quota** : lectures seulement pour les appareils créés, tic de 30 s sans requête entre deux
+  lectures (comptes à rebours, « heure de partir »), pause sans départ dans les 30 min, 15 min
+  après un 429, arrêt sur clé refusée ; le widget et l'action de scène ne lisent jamais un tableau
+  déjà lu. Compteur mensuel dans `/data/watch.json`.
+- Fixtures : `departures-8600617.json` et `location-roskilde.json` sont de vraies réponses
+  (pyRejseplan, MIT, converties du XML au JSON de la même API) ; Nørreport est construit à la même
+  forme. Développé **sans clé** : rien n'a été vérifié contre l'API réelle.
+- Champ `multi_select` dans une **action** (`types` de `add_stop`) : la spec l'autorise (les
+  `fields` d'action reprennent le format du `config_schema`), non vérifié sur un vrai cœur ; le code
+  accepte aussi un texte (`bus, metro`).
