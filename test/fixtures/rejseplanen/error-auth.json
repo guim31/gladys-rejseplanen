@@ -1,1 +1,7 @@
-{ "errorCode": "API_AUTH", "errorText": "access denied for accessId" }
+{
+  "serverVersion": "2.57.4.0",
+  "dialectVersion": "2.57-Rejseplanen",
+  "errorCode": "API_AUTH",
+  "errorText": "access denied for test-access-id-wrong on departureBoard identified by departureBoard",
+  "requestId": "default-request-id"
+}

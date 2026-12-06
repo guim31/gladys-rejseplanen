@@ -1,162 +1,188 @@
-# SL Stockholm
+# Rejseplanen
 
-Die nächsten Abfahrten deiner SL-Haltestellen in Stockholm in Gladys: U-Bahn, Pendelzüge
-(pendeltåg), Tram, Busse und Schiffe, mit Verspätungen, Ausfällen und Verkehrsmeldungen, in
-Echtzeit.
+Die nächsten Abfahrten deiner dänischen Haltestellen in Gladys: Busse, S-tog, Metro, Züge, Stadtbahn
+und Fähren, mit Verspätungen, Gleisen und Ausfällen, in Echtzeit.
 
-Die Daten stammen von **SL** (Storstockholms Lokaltrafik), dem öffentlichen Nahverkehr der Region
-Stockholm, über seine offenen APIs auf [Trafiklab](https://www.trafiklab.se): **kein Konto, kein
-Schlüssel**. Diese Integration steht in keiner Verbindung zu SL oder Trafiklab.
+Die Daten stammen von **Rejseplanen**, der dänischen Fahrplanauskunft aller Verkehrsunternehmen
+(DSB, Movia, Metroselskabet, Midttrafik, Fähren…), über ihre offizielle **API 2.0**. Diese braucht
+einen **kostenlosen persönlichen Schlüssel** (`accessId`), den du bei Rejseplanen Labs beantragst.
+Die alte API ohne Schlüssel (`xmlopen.rejseplanen.dk`) ist abgeschaltet. Diese Integration ist nicht
+mit Rejseplanen verbunden.
+
+**Ohne Rejseplanen-Schlüssel entwickelt: Rückmeldungen willkommen.** Die Integration wurde gegen einen
+originalgetreuen Testserver geprüft (echte Antworten von Rejseplanen und die HAFAS-Dokumentation),
+nicht gegen die echte API.
 
 ## Was du bekommst
 
 - **Ein Gerät pro verfolgter Haltestelle** (optional gefiltert nach Linien, Richtung oder
-  Verkehrsmittel): nächste und übernächste Abfahrt (Minuten), Verspätung der nächsten Abfahrt
-  (Minuten), ihre Linie und ihr Ziel (Text) und ob eine SL-Verkehrsmeldung die Haltestelle oder
-  ihre Linien betrifft (ja/nein).
+  Verkehrsmitteln): nächste und übernächste Abfahrt (Minuten), Verspätung der nächsten Abfahrt
+  (Minuten), ihre Linie und ihr Ziel (Text), ihr Gleis (Text) und die Zahl der Ausfälle in der
+  nächsten Stunde.
 - **Ein Dashboard-Widget** mit den nächsten Abfahrten einer Haltestelle: Uhrzeit, Minuten,
-  Verspätung, Ausfälle in Rot, Verkehrsmeldungen oben.
-- **Vier Szenen-Auslöser**: Zeit zu gehen, Abfahrt verspätet, Abfahrt fällt aus, neue Störung.
-- **Eine Szenen-Aktion**, die die nächsten Abfahrten einer Haltestelle liest, mit einem fertigen Satz
-  für eine Nachricht oder einen Lautsprecher.
+  Verspätung, Gleis, Ausfälle in Rot.
+- **Drei Szenen-Auslöser**: Zeit zu gehen, Abfahrt verspätet, Abfahrt fällt aus.
+- **Eine Szenen-Aktion**, die die nächsten Abfahrten einer Haltestelle liest, mit einem Satz für eine
+  Nachricht oder einen Lautsprecher.
 
 ## Voraussetzungen
 
 - Gladys Assistant 5.3.0 oder neuer.
-- Internetzugang vom Gladys-Rechner (die Integration ruft `transport.integration.sl.se` und
-  `deviations.integration.sl.se` auf).
-- Eine Haltestelle im SL-Netz (Provinz Stockholm). Andere Regionen Schwedens sind nicht abgedeckt.
+- Ein kostenloser Rejseplanen-API-Schlüssel (`accessId`), siehe unten.
+- Internetzugang vom Gladys-Rechner (die Integration ruft `www.rejseplanen.dk` auf).
 
 ## Installation
 
 1. Öffne in Gladys **Integrationen → Von GitHub installieren**.
-2. Füge `https://github.com/guim31/gladys-sl-stockholm` ein und installiere.
+2. Füge `https://github.com/guim31/gladys-rejseplanen` ein und installiere.
 3. Öffne den Tab **Konfiguration** der Integration.
 
 ## Konfiguration
 
+### Einen Schlüssel bekommen
+
+1. Öffne [Rejseplanen Labs](https://labs.rejseplanen.dk) und fülle das Antragsformular für einen
+   API-2.0-Schlüssel aus (kostenlos für private, nicht kommerzielle Nutzung).
+2. Rejseplanen schickt dir den Schlüssel (`accessId`) per E-Mail.
+3. Füge ihn unter **Rejseplanen-API-Schlüssel (accessId)** ein und speichere.
+
 ### Einstellungen
 
-- **Sprache der Texte**: Sprache der Funktionsnamen (beim Anlegen eines Geräts festgelegt) und der
-  Szenensätze. SL schreibt seine Verkehrsmeldungen auf Schwedisch, sie erscheinen unverändert.
-- **Aktualisierungsintervall**: 1 Minute (Standard) oder 2 Minuten. Eine Anfrage pro angelegtem
-  Gerät; die Verkehrsmeldungen werden alle 5 Minuten gelesen.
+- **Sprache der Texte**: Sprache der Funktionsnamen (beim Anlegen des Geräts festgelegt), des
+  Widgets und der Szenensätze. Haltestellen und Ziele bleiben Dänisch.
+- **Aktualisierungsintervall**: 1, 2, 3, 5 (Standard), 10 oder 15 Minuten. Jedes Lesen kostet eine
+  Anfrage pro verfolgter Haltestelle. Zwischen zwei Lesevorgängen laufen die Countdowns nach den
+  erwarteten Zeiten weiter.
 
 ### Eine Haltestelle hinzufügen
 
-1. **Haltestelle suchen**: Gib einen Namen (`Slussen`, `Odenplan`…) oder seine Abkürzung (`TCE`)
-   ein. Die Antwort listet die passenden Haltestellen mit ihrer Nummer auf, zum Beispiel
-   `Slussen [9192]`.
+1. **Haltestelle suchen**: Gib einen Namen ein (`Nørreport`, `Aarhus H`…). Die Antwort listet die
+   passenden Haltestellen mit Verkehrsmitteln und Nummer auf, zum Beispiel
+   `Nørreport St. · Zug, S-Bahn, Metro [8600646]`.
 2. **Haltestelle hinzufügen**: Gib die Nummer ein (oder den genauen Namen, wenn er eindeutig ist).
    Optionale Filter:
-   - **Linien**: `17, 18` behält nur diese Linien (wie am Fahrzeug geschrieben: `43X`, `474`…), geprüft
-     an den Abfahrten der nächsten 20 Stunden.
-   - **Richtung**: `Hagsätra` behält nur Abfahrten, deren Ziel diesen Text enthält (Akzente und
-     Groß-/Kleinschreibung egal, `hagsatra` geht auch), geprüft an den Abfahrten der nächsten 20 Stunden.
-   - **Verkehrsmittel**: U-Bahn, Pendelzug, Tram, Bus oder Schiff, für große Knoten.
+   - **Linien**: `5C, 350S` behält nur diese Linien, wie Rejseplanen sie schreibt (`A`, `M2`, `210R`
+     oder `IC` für alle InterCity-Züge). Geprüft wird an den nächsten 12 Stunden.
+   - **Richtung**: `Husum` behält nur die Abfahrten, deren Ziel diesen Text enthält (Akzente und
+     Groß-/Kleinschreibung egal), an den nächsten 12 Stunden geprüft.
+   - **Verkehrsmittel**: Zug, S-Bahn, Metro, Stadtbahn, Bus, Fähre; keins angehakt heißt alle.
 3. Öffne den Tab **Entdecken** und füge das Gerät zu Gladys hinzu.
 
-Dieselbe Haltestelle mit anderen Filtern ergibt ein weiteres Gerät: Füge Slussen Richtung Hagsätra
-und Slussen Richtung Åkeshov hinzu, um beide Richtungen zu verfolgen. Bis zu 10 Haltestellen.
+Dieselbe Haltestelle mit anderen Filtern ergibt ein weiteres Gerät: Füge Nørreport Richtung
+Lufthavnen und Richtung Vanløse hinzu, um beide Richtungen zu verfolgen. Bis zu 10 Haltestellen
+können verfolgt werden.
 
-### Eine Haltestelle entfernen, den Status prüfen
+### Eine Haltestelle entfernen, den Zustand ansehen
 
-- **Haltestelle entfernen**: Gib ihren Namen wie im Status (`Slussen (17)`) oder ihre Nummer ein. Das
-  Gerät bleibt in Gladys, bis du es löschst.
-- **Verfolgte anzeigen**: die Haltestellen, ob ihr Gerät existiert, der letzte Abruf bei SL und der
-  letzte Fehler.
+- **Haltestelle entfernen**: Gib ihren Namen wie im Status (`Nørreport St. (5C · Bus)`) oder ihre
+  Nummer ein. Das Gerät bleibt in Gladys, bis du es löschst.
+- **Verfolgte anzeigen**: die Haltestellen, ob ihr Gerät existiert, das letzte Lesen, die Pause ohne
+  nahe Abfahrt, der letzte Fehler und die Anfragen des Monats.
 
 ## Geräte
 
-| Funktion            | Typ             | Inhalt                                                            |
-| ------------------- | --------------- | ----------------------------------------------------------------- |
-| Nächste Abfahrt     | Dauer (Min.)    | Minuten bis zur nächsten stattfindenden Abfahrt (0 = fährt jetzt) |
-| Übernächste Abfahrt | Dauer (Min.)    | Minuten bis zur darauffolgenden                                   |
-| Verspätung          | Dauer (Min.)    | Verspätung der nächsten Abfahrt (0 pünktlich oder zu früh)        |
-| Linie und Ziel      | Text            | `17 → Åkeshov`                                                    |
-| Störung             | binär (ja/nein) | eine SL-Verkehrsmeldung betrifft die Haltestelle oder ihre Linien |
+| Funktion            | Typ          | Inhalt                                                        |
+| ------------------- | ------------ | ------------------------------------------------------------- |
+| Nächste Abfahrt     | Dauer (Min.) | Minuten bis zur nächsten Abfahrt, die fährt (0 = fährt jetzt) |
+| Übernächste Abfahrt | Dauer (Min.) | Minuten bis zur folgenden                                     |
+| Verspätung          | Dauer (Min.) | Verspätung der nächsten Abfahrt (0 pünktlich oder zu früh)    |
+| Linie und Ziel      | Text         | `Bus 5C → Husum Torv`                                         |
+| Gleis               | Text         | `Gleis 3`, oder `—`, wenn Rejseplanen keins angibt (Busse)    |
+| Ausfälle            | Zähler       | Ausfälle in der nächsten Stunde (von den Filtern behalten)    |
 
-Ausfälle werden von den Countdowns übersprungen. Ohne angekündigte Abfahrt in den nächsten 20
-Stunden zeigen die Countdowns 1440 Minuten. Nur die vom Filter behaltenen Abfahrten zählen. Eine
-Verkehrsmeldung zählt, wenn sie die Haltestelle oder eine gefilterte Linie nennt; geschlossene
-Aufzüge und Eingänge (niedrigste Wichtigkeit bei SL) werden ausgelassen.
+Ausfälle werden von den Countdowns übersprungen. Ohne angekündigte Abfahrt zeigen die Countdowns
+1440 Minuten. Nur die von den Filtern behaltenen Abfahrten zählen.
 
 ## Dashboard-Widget
 
 **Nächste Abfahrten**: Wähle eine Haltestelle. Das Widget zeigt ihre nächsten acht Abfahrten (Linie,
-Ziel, erwartete Zeit, Minuten, Verspätung): grün bei Echtzeit-Countdown, orange ab zwei Minuten
-Verspätung, rot bei Ausfall, grau für eine Fahrplanzeit. Die Beschriftung zeigt die
-Verkehrsmeldungen der Haltestelle. Die Überschrift ist der Name, den du dem Gerät in Gladys gegeben
-hast.
+Ziel, erwartete Zeit, Minuten, Verspätung, Gleis): grün in Echtzeit, orange ab zwei Minuten
+Verspätung, rot bei Ausfall, grau für eine Fahrplanzeit. Die Überschrift ist der Name, den du dem
+Gerät in Gladys gegeben hast. Zwei Einstellungen blenden die Ausfälle und die Legende aus.
 
 ## Szenen-Auslöser
 
-Jeder Auslöser lässt sich auf eine Haltestelle und eine Linie beschränken (wie am Fahrzeug
-geschrieben, in Großbuchstaben).
+Jeder Auslöser lässt sich auf eine Haltestelle, eine Linie (wie Rejseplanen sie schreibt: `5C`,
+`A`, `M2`; ein Zug heißt nach seinem Namen, `IC 50141`) und Verkehrsmittel beschränken.
 
 - **Zeit zu gehen**: Eine Abfahrt fährt in der gewählten Zahl Minuten (1 bis 20). Einmal pro
-  Abfahrt, wenn ihr Countdown die Zahl erreicht. Eine Abfahrt, die erstmals innerhalb des Fensters
-  erscheint, löst nichts aus.
-- **Abfahrt verspätet**: Eine Abfahrt ist mindestens die gewählte Zahl Minuten verspätet (1 bis 60).
+  Abfahrt, wenn ihr Countdown die Zahl erreicht. Eine Abfahrt, die zum ersten Mal innerhalb des
+  Fensters auftaucht, löst nicht aus.
+- **Abfahrt verspätet**: Eine Abfahrt hat mindestens die gewählte Verspätung (1 bis 60 Minuten).
   Einmal pro Abfahrt und Schwelle.
 - **Abfahrt fällt aus**: Eine Abfahrt fällt aus. Einmal pro Abfahrt.
-- **Neue Störung**: Eine neue Verkehrsmeldung betrifft eine Haltestelle oder eine ihrer Linien.
-  Einmal pro Meldung und Linie.
 
-An die Szene übergebene Variablen: Haltestelle, Linie, Verkehrsmittel (`METRO`, `TRAIN`, `TRAM`,
-`BUS`, `SHIP`), Ziel, Bahnsteig, geplante und erwartete Zeit, Minuten, Verspätung; bei einer Störung
-ihre Zusammenfassung und Details (auf Schwedisch). Was beim Start der Integration schon da ist, wird
-nicht gemeldet; schon gemeldete Ausfälle und Meldungen werden nach einem Neustart nicht erneut
-gemeldet.
+Variablen für die Szene: Haltestelle, Linie, Linienname (`Bus 5C`), Verkehrsmittel (`train`,
+`s_tog`, `metro`, `light_rail`, `bus`, `ferry`), Ziel, Gleis, geplante und erwartete Zeit, Minuten,
+Verspätung. Was beim Start der Integration schon da ist, wird nicht gemeldet; ein schon gemeldeter
+Ausfall wird nach einem Neustart nicht erneut gemeldet.
 
 ## Szenen-Aktionen
 
-**Nächste SL-Abfahrten lesen**: Wähle eine Haltestelle, optional eine Linie. Ausgaben: ein Satz
-(`U-Bahn 17 nach Åkeshov ab Slussen: in 3 und 8 Min.`), Haltestelle, Linie, Ziel, Wartezeit in
-Minuten, Minuten bis zur übernächsten, Verspätung, erwartete Zeit, Bahnsteig, Echtzeit (1/0),
-Störung (1/0). Der Satz folgt der Sprache der Konfiguration.
+**Nächste Abfahrten lesen**: Wähle eine Haltestelle, optional eine Linie. Ausgaben: ein Satz
+(`Bus 5C nach Husum Torv ab Nørreport St.: in 6 und 9 Min. (4 Min. Verspätung)`), Haltestelle,
+Linie, Ziel, Wartezeit, Minuten bis zur folgenden, Verspätung, erwartete Zeit, Gleis, Echtzeit (1/0)
+und die Zahl der Ausfälle. Der Satz folgt der Sprache der Konfiguration.
 
 ## Szenen-Beispiele
 
-- **Los zur U-Bahn**: Auslöser „Zeit zu gehen“, Haltestelle Slussen (17), 7 Min. → „Deine U-Bahn
-  fährt in {{minutes}} Min. von Bahnsteig {{platform}}“ senden und das Flurlicht blinken lassen.
-- **Morgenüberblick**: werktags um 7:00 Aktion „Nächste SL-Abfahrten lesen“ → den Satz auf dem
-  Küchenlautsprecher ausgeben.
-- **Ausgefallenen Bus melden**: Auslöser „Abfahrt fällt aus“, Haltestelle T-Centralen (65) → eine
-  Nachricht mit Ziel und geplanter Zeit senden.
+- **Los zur S-Bahn**: Auslöser „Zeit zu gehen“, Haltestelle Nørreport St. (A), 7 Min. → „Deine
+  S-Bahn fährt in {{minutes}} Min. von Gleis {{platform}}“ senden und das Licht im Flur blinken
+  lassen.
+- **Morgenübersicht**: werktags um 7:00 Aktion „Nächste Abfahrten lesen“ → den Satz an den
+  Küchenlautsprecher senden.
+- **Vor einem ausgefallenen Zug warnen**: Auslöser „Abfahrt fällt aus“, Haltestelle Roskilde St.,
+  Verkehrsmittel Zug → eine Nachricht mit Ziel und geplanter Zeit senden.
 
 ## Daten, Aktualisierung und Kontingente
 
-Die SL-APIs auf Trafiklab sind kostenlos und ohne Schlüssel. Auf Anfragewellen antworten sie mit
-`429 Quota has been exceeded`: Die Integration liest die Haltestellen nacheinander, höchstens einmal
-pro Minute, nur für die in Gladys angelegten Geräte, die Verkehrsmeldungen alle 5 Minuten und die
-Haltestellenliste (1,6 MB) nur beim Suchen oder Hinzufügen, eine Woche in `/data` behalten. Die Anfragen werden
-gestaffelt, eine abgelehnte wird zweimal wiederholt. Die Abfahrten
-sind SLs Echtzeit, wenn das Fahrzeug verfolgt wird, sonst der Fahrplan.
+Ein privater Rejseplanen-Schlüssel erlaubt **50.000 Anfragen im Monat**. Die Integration geht
+sparsam damit um:
+
+- nur die in Gladys angelegten Geräte werden gelesen, eine Anfrage pro Haltestelle und Lesen (zwei
+  Filter derselben Haltestelle teilen sie sich), mit einem Fenster von einer Stunde;
+- zwischen zwei Lesevorgängen lässt ein Takt alle 30 Sekunden die Tafel altern (Countdowns, „Zeit zu
+  gehen“), ohne jede Anfrage;
+- hat keine verfolgte Haltestelle in den nächsten 30 Minuten eine Abfahrt (nachts, auf einer ruhigen
+  Linie), pausiert das Lesen bis 25 Minuten vor der ersten, oder 30 Minuten, wenn nichts angekündigt
+  ist;
+- eine Kontingent-Antwort (HTTP 429) pausiert das Lesen 15 Minuten; ein abgelehnter Schlüssel stoppt
+  es, bis er sich ändert; Widget und Szenen-Aktion lösen nie ein Lesen aus;
+- eine Haltestelle suchen oder hinzufügen kostet je eine Anfrage (das Hinzufügen liest 12 Stunden,
+  um die Filter zu prüfen).
+
+Eine Haltestelle alle 5 Minuten Tag und Nacht ergibt etwa 8.600 Anfragen im Monat; jede Minute etwa
+43.000. Der Status zeigt die in diesem Monat gezählten Anfragen. Die Abfahrten sind in Echtzeit, wenn
+Rejseplanen das Fahrzeug verfolgt, sonst nach Fahrplan.
 
 ## Fehlerbehebung
 
-- **Kein Gerät in Entdecken**: Füge die Haltestelle zuerst mit „Haltestelle hinzufügen“ hinzu.
-- **„SL ist nicht erreichbar“**: Der Gladys-Rechner hat keinen Internetzugang, SL ist gestört oder
-  das Kontingent ist überschritten (HTTP 429). Die Integration versucht es bei jeder Aktualisierung
-  erneut und meldet die Rückkehr.
-- **Ein Linienfilter wird abgelehnt**: Die Antwort listet die Linien der nächsten 20 Stunden an der
-  Haltestelle; gib die Linie so ein, wie sie dort steht.
-- **Mehrere Haltestellen heißen gleich** (`Slussen` und `Slussen (ersättningstrafik)`, die
-  Haltestelle des Ersatzverkehrs): Nimm die Nummer aus „Haltestelle suchen“.
-- **Ein Auslöser reagiert nicht**: Prüfe die Linie (genau, in Großbuchstaben) und ob das Gerät in
+- **„Gib deinen Rejseplanen-API-Schlüssel ein“**: Füge den Schlüssel von Rejseplanen Labs in der
+  Konfiguration ein.
+- **„Rejseplanen lehnt den API-Schlüssel ab“**: Prüfe den Schlüssel (ohne Leerzeichen, vollständig);
+  bis er sich ändert, wird nichts gelesen.
+- **„Rejseplanen-Kontingent erreicht“**: Lies seltener oder verfolge weniger Haltestellen; nach 15
+  Minuten geht es weiter.
+- **Kein Gerät in „Entdecken“**: Füge zuerst die Haltestelle mit „Haltestelle hinzufügen“ hinzu.
+- **Ein Linienfilter wird abgelehnt**: Die Antwort listet die Linien der nächsten 12 Stunden an der
+  Haltestelle auf; gib die Linie so ein, wie sie dort steht.
+- **Mehrere Haltestellen heißen gleich** (der Bahnhof und seine Bushaltestellen, `Roskilde St.`):
+  Nimm die Nummer aus „Haltestelle suchen“.
+- **Ein Auslöser löst nicht aus**: Prüfe die Linie (wie Rejseplanen sie schreibt) und ob das Gerät in
   Gladys existiert: Nur angelegte Geräte werden gelesen.
 
 ## Grenzen
 
-- Entwickelt, ohne in Stockholm zu wohnen, gegen die echte SL-API: Rückmeldungen willkommen.
+- Ohne Rejseplanen-Schlüssel und ohne in Dänemark zu wohnen entwickelt: Rückmeldungen willkommen.
 - Funktionsnamen werden beim Anlegen des Geräts festgelegt.
-- Verkehrsmeldungen sind auf Schwedisch und werden nie übersetzt.
-- SL liefert die nächsten Abfahrten jeder Linie und Richtung für 20 Stunden, nicht alle: Widget und
-  Countdowns zeigen die ersten, mehr braucht eine Anzeigetafel nicht.
-- Nur SL: keine SJ-Fernzüge, keine anderen Regionen Schwedens.
+- Zwischen zwei Lesevorgängen erscheint eine neue Verspätung oder ein Ausfall erst beim nächsten
+  Lesen.
+- Die Verkehrsmeldungen von Rejseplanen werden nicht gelesen.
+- Haltestellen und Ziele sind Dänisch, wie Rejseplanen sie schreibt.
 
 ## Danksagung
 
-Daten: SL, veröffentlicht auf [Trafiklab](https://www.trafiklab.se/api/our-apis/sl/). Inspiriert von
-der Community-Integration HASL für Home Assistant und von der Integration `gladys-entur`.
+Daten: API 2.0 von [Rejseplanen](https://www.rejseplanen.dk). Echte Antworten in den Tests aus
+[pyRejseplan](https://github.com/Jawar19/pyRejseplan) (MIT, Jawar19), der Bibliothek der
+Rejseplanen-Integration von Home Assistant. Inspiriert von dieser Integration und von
+`gladys-sl-stockholm`.

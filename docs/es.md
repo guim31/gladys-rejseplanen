@@ -1,159 +1,181 @@
-# SL Stockholm
+# Rejseplanen
 
-Las próximas salidas de sus paradas de SL en Estocolmo en Gladys: metro, trenes de cercanías
-(pendeltåg), tranvía, autobuses y barcos, con retrasos, cancelaciones y mensajes de tráfico, en
-tiempo real.
+Las próximas salidas de sus paradas danesas en Gladys: autobuses, S-tog, metro, trenes, tren ligero
+y ferris, con retrasos, vías y cancelaciones, en tiempo real.
 
-Los datos proceden de **SL** (Storstockholms Lokaltrafik), el transporte público de la región de
-Estocolmo, a través de sus API abiertas publicadas en [Trafiklab](https://www.trafiklab.se): **sin
-cuenta ni clave**. Esta integración no está afiliada a SL ni a Trafiklab.
+Los datos proceden de **Rejseplanen**, el planificador de viajes danés de todos los operadores (DSB,
+Movia, Metroselskabet, Midttrafik, ferris…), a través de su **API 2.0** oficial. Necesita una
+**clave personal gratuita** (`accessId`), que se solicita a Rejseplanen Labs. La antigua API sin
+clave (`xmlopen.rejseplanen.dk`) está cerrada. Esta integración no está afiliada a Rejseplanen.
+
+**Desarrollada sin clave de Rejseplanen: sus comentarios son bienvenidos.** Se ha probado con un
+servidor falso fiel (respuestas reales de Rejseplanen y documentación HAFAS), no con la API real.
 
 ## Qué obtiene
 
-- **Un dispositivo por parada seguida** (con un filtro opcional de líneas, dirección o modo):
+- **Un dispositivo por parada seguida** (filtrable por líneas, dirección o tipos de transporte):
   próxima salida y salida siguiente (minutos), retraso de la próxima salida (minutos), su línea y su
-  destino (texto), y si un mensaje de tráfico de SL afecta a la parada o a sus líneas (sí/no).
-- **Un widget de panel** con las próximas salidas de una parada: hora, minutos, retraso, salidas
-  canceladas en rojo, mensajes de tráfico arriba.
-- **Cuatro disparadores de escena**: hora de salir, salida con retraso, salida cancelada, nueva
-  incidencia.
+  destino (texto), su vía (texto) y el número de salidas canceladas en la próxima hora.
+- **Un widget del panel** con las próximas salidas de una parada: hora, minutos, retraso, vía,
+  salidas canceladas en rojo.
+- **Tres disparadores de escena**: hora de salir, salida con retraso, salida cancelada.
 - **Una acción de escena** que lee las próximas salidas de una parada, con una frase lista para
   enviar por mensaje o a un altavoz.
 
 ## Requisitos
 
 - Gladys Assistant 5.3.0 o posterior.
-- Acceso a Internet desde el equipo de Gladys (la integración llama a `transport.integration.sl.se`
-  y `deviations.integration.sl.se`).
-- Una parada de la red de SL (provincia de Estocolmo). Las demás regiones de Suecia no están
-  cubiertas.
+- Una clave API gratuita de Rejseplanen (`accessId`), ver abajo.
+- Acceso a Internet desde el equipo de Gladys (la integración llama a `www.rejseplanen.dk`).
 
 ## Instalación
 
 1. En Gladys, abra **Integraciones → Instalar desde GitHub**.
-2. Pegue `https://github.com/guim31/gladys-sl-stockholm` e instale.
+2. Pegue `https://github.com/guim31/gladys-rejseplanen` e instale.
 3. Abra la pestaña **Configuración** de la integración.
 
 ## Configuración
 
+### Obtener una clave
+
+1. Abra [Rejseplanen Labs](https://labs.rejseplanen.dk) y rellene el formulario de solicitud de
+   clave API 2.0 (gratuita para uso privado, no comercial).
+2. Rejseplanen le envía la clave (`accessId`) por correo electrónico.
+3. Péguela en **Clave API de Rejseplanen (accessId)** y guarde.
+
 ### Ajustes
 
-- **Idioma de los textos**: idioma de los nombres de funciones (fijados al crear un dispositivo) y
-  de las frases de las escenas. SL escribe sus mensajes de tráfico en sueco: se muestran tal cual.
-- **Intervalo de actualización**: 1 minuto (por defecto) o 2 minutos. Una petición por dispositivo
-  creado; los mensajes de tráfico se leen cada 5 minutos.
+- **Idioma de los textos**: idioma de los nombres de funciones (fijados al crear el dispositivo),
+  del widget y de las frases de las escenas. Las paradas y destinos siguen en danés.
+- **Intervalo de actualización**: 1, 2, 3, 5 (por defecto), 10 o 15 minutos. Cada lectura cuesta una
+  petición por parada seguida. Entre dos lecturas, las cuentas atrás siguen según las horas
+  previstas.
 
 ### Añadir una parada
 
-1. **Buscar una parada**: escriba un nombre (`Slussen`, `Odenplan`…) o su abreviatura (`TCE`). La
-   respuesta muestra las paradas encontradas con su número, por ejemplo `Slussen [9192]`.
-2. **Añadir una parada**: escriba el número (o el nombre exacto cuando es único). Filtros opcionales:
-   - **Líneas**: `17, 18` solo conserva esas líneas (tal como aparecen en el vehículo: `43X`,
-     `474`…). Se comprueban con las salidas de las próximas 20 horas.
-   - **Dirección**: `Hagsätra` solo conserva las salidas cuyo destino contiene ese texto (sin
-     importar acentos ni mayúsculas, `hagsatra` también vale), comprobada con las salidas de las próximas 20 horas.
-   - **Modo**: metro, tren de cercanías, tranvía, autobús o barco, para los grandes nudos.
+1. **Buscar una parada**: escriba un nombre (`Nørreport`, `Aarhus H`…). La respuesta muestra las
+   paradas que coinciden con sus tipos de transporte y su número, por ejemplo
+   `Nørreport St. · Tren, S-tog, Metro [8600646]`.
+2. **Añadir una parada**: escriba el número (o el nombre exacto si es único). Filtros opcionales:
+   - **Líneas**: `5C, 350S` conserva solo esas líneas, tal como las escribe Rejseplanen (`A`, `M2`,
+     `210R`, o `IC` para todos los trenes InterCity). Se comprueban con las próximas 12 horas.
+   - **Dirección**: `Husum` conserva solo las salidas cuyo destino contiene ese texto (sin tener en
+     cuenta acentos ni mayúsculas), comprobada con las próximas 12 horas.
+   - **Tipos de transporte**: tren, S-tog, metro, tren ligero, autobús, ferry; ninguno marcado,
+     todos.
 3. Abra la pestaña **Descubrir** y añada el dispositivo a Gladys.
 
-La misma parada con otros filtros da otro dispositivo: añada Slussen hacia Hagsätra y Slussen hacia
-Åkeshov para seguir los dos sentidos. Hasta 10 paradas.
+La misma parada con otros filtros da otro dispositivo: añada Nørreport hacia Lufthavnen y hacia
+Vanløse para seguir los dos sentidos. Se pueden seguir hasta 10 paradas.
 
-### Quitar una parada, comprobar el estado
+### Eliminar una parada, ver el estado
 
-- **Quitar una parada**: escriba su nombre tal como lo muestra el estado (`Slussen (17)`) o su
-  número. Su dispositivo permanece en Gladys hasta que lo borre.
-- **Ver lo que se sigue**: las paradas, si su dispositivo existe, la última lectura de SL y el último
-  error.
+- **Eliminar una parada**: escriba su nombre tal como lo muestra el estado
+  (`Nørreport St. (5C · Bus)`) o su número. Su dispositivo permanece en Gladys hasta que lo borre.
+- **Ver lo que se sigue**: las paradas, si su dispositivo existe, la última lectura, la pausa cuando
+  no hay salidas próximas, el último error y las peticiones del mes.
 
 ## Dispositivos
 
-| Función          | Tipo            | Contenido                                                     |
-| ---------------- | --------------- | ------------------------------------------------------------- |
-| Próxima salida   | duración (min)  | minutos hasta la próxima salida que circula (0 = sale ahora)  |
-| Salida siguiente | duración (min)  | minutos hasta la siguiente                                    |
-| Retraso          | duración (min)  | retraso de la próxima salida (0 a su hora o adelantada)       |
-| Línea y destino  | texto           | `17 → Åkeshov`                                                |
-| Incidencia       | binario (sí/no) | un mensaje de tráfico de SL afecta a la parada o a sus líneas |
+| Función            | Tipo           | Contenido                                                    |
+| ------------------ | -------------- | ------------------------------------------------------------ |
+| Próxima salida     | duración (min) | minutos hasta la próxima salida que circula (0 = sale ahora) |
+| Salida siguiente   | duración (min) | minutos hasta la siguiente                                   |
+| Retraso            | duración (min) | retraso de la próxima salida (0 en hora o adelantada)        |
+| Línea y destino    | texto          | `Bus 5C → Husum Torv`                                        |
+| Vía                | texto          | `Vía 3`, o `—` cuando Rejseplanen no la indica (autobuses)   |
+| Salidas canceladas | contador       | salidas canceladas en la próxima hora (según los filtros)    |
 
-Las salidas canceladas se saltan en las cuentas atrás. Sin salida anunciada en las próximas 20
-horas, las cuentas atrás muestran 1440 minutos. Solo cuentan las salidas que conservan los filtros.
-Un mensaje de tráfico cuenta cuando nombra la parada o una línea del filtro; los ascensores y
-accesos cerrados (la importancia más baja de SL) se descartan.
+Las salidas canceladas se saltan en las cuentas atrás. Sin salidas anunciadas, las cuentas atrás
+muestran 1440 minutos. Solo cuentan las salidas que conservan los filtros.
 
 ## Widget del panel
 
 **Próximas salidas**: elija una parada. El widget muestra sus ocho próximas salidas (línea, destino,
-hora prevista, minutos, retraso): verde con cuenta atrás en tiempo real, naranja a partir de dos
-minutos de retraso, rojo si está cancelada, gris para un horario teórico. La leyenda muestra los
-mensajes de tráfico de la parada. El título es el nombre que dio al dispositivo en Gladys.
+hora prevista, minutos, retraso, vía): verde en tiempo real, naranja a partir de dos minutos de
+retraso, rojo si se cancela, gris para un horario teórico. El título es el nombre que dio al
+dispositivo en Gladys. Dos ajustes ocultan las salidas canceladas y la leyenda.
 
 ## Disparadores de escena
 
-Cada disparador puede limitarse a una parada y a una línea (tal como aparece en el vehículo, en
-mayúsculas).
+Cada disparador puede limitarse a una parada, a una línea (tal como la escribe Rejseplanen: `5C`,
+`A`, `M2`; un tren se reconoce por su nombre, `IC 50141`) y a tipos de transporte.
 
-- **Hora de salir**: una salida sale en el número de minutos elegido (1 a 20). Una vez por salida,
-  cuando su cuenta atrás llega a ese número. Una salida vista por primera vez dentro de la ventana
-  no dispara nada.
-- **Salida con retraso**: una salida lleva al menos el retraso elegido (1 a 60 minutos). Una vez por
+- **Hora de salir**: una salida parte en el número de minutos elegido (1 a 20). Una vez por salida,
+  cuando su cuenta atrás llega a ese número. Una salida vista por primera vez dentro de la ventana no
+  dispara.
+- **Salida con retraso**: una salida tiene al menos el retraso elegido (1 a 60 minutos). Una vez por
   salida y umbral.
 - **Salida cancelada**: una salida se cancela. Una vez por salida.
-- **Nueva incidencia**: un nuevo mensaje de tráfico afecta a una parada o a una de sus líneas. Una
-  vez por mensaje y línea.
 
-Variables enviadas a la escena: parada, línea, modo (`METRO`, `TRAIN`, `TRAM`, `BUS`, `SHIP`),
-destino, andén, horas prevista y estimada, minutos, retraso; para una incidencia, su resumen y sus
-detalles (en sueco). Lo que ya existe al arrancar la integración no se anuncia; las cancelaciones y
-los mensajes ya anunciados no se repiten tras un reinicio.
+Variables enviadas a la escena: parada, línea, nombre de la línea (`Bus 5C`), tipo de transporte
+(`train`, `s_tog`, `metro`, `light_rail`, `bus`, `ferry`), destino, vía, horas prevista y estimada,
+minutos, retraso. Lo que ya existe al iniciar la integración no se anuncia; una cancelación ya
+anunciada no se vuelve a anunciar tras un reinicio.
 
 ## Acciones de escena
 
-**Leer las próximas salidas de SL**: elija una parada y, si quiere, una línea. Salidas: una frase
-(`Metro 17 hacia Åkeshov en Slussen: en 3 y 8 min`), la parada, la línea, el destino, los minutos de
-espera, los minutos hasta la siguiente, el retraso, la hora prevista, el andén, el tiempo real
-(1/0), la incidencia (1/0). La frase sigue el idioma de la configuración.
+**Leer las próximas salidas**: elija una parada y, opcionalmente, una línea. Salidas: una frase
+(`Bus 5C hacia Husum Torv en Nørreport St.: en 6 y 9 min (4 min de retraso)`), la parada, la línea,
+el destino, los minutos de espera, los minutos hasta la siguiente, el retraso, la hora estimada, la
+vía, el tiempo real (1/0) y el número de salidas canceladas. La frase sigue el idioma de la
+configuración.
 
 ## Ejemplos de escenas
 
-- **Salir hacia el metro**: disparador «Hora de salir», parada Slussen (17), 7 min → enviar «Su metro
-  sale en {{minutes}} min del andén {{platform}}» y hacer parpadear la luz de la entrada.
-- **Resumen matinal**: a las 7:00 los días laborables, acción «Leer las próximas salidas de SL» →
-  enviar su frase al altavoz de la cocina.
-- **Avisar de un autobús cancelado**: disparador «Salida cancelada», parada T-Centralen (65) →
+- **Salir hacia el S-tog**: disparador «Hora de salir», parada Nørreport St. (A), 7 min → enviar «Su
+  S-tog sale en {{minutes}} min por la vía {{platform}}» y hacer parpadear la luz de la entrada.
+- **Resumen matinal**: a las 7:00 los días laborables, acción «Leer las próximas salidas» → enviar su
+  frase al altavoz de la cocina.
+- **Avisar de un tren cancelado**: disparador «Salida cancelada», parada Roskilde St., tipo tren →
   enviar un mensaje con el destino y la hora prevista.
 
 ## Datos, actualización y cuotas
 
-Las API de SL en Trafiklab son gratuitas y sin clave. Responden `429 Quota has been exceeded` a las
-ráfagas de peticiones: la integración lee las paradas una tras otra, como mucho una vez por minuto,
-solo para los dispositivos creados en Gladys, lee los mensajes de tráfico cada 5 minutos y la lista
-de paradas (1,6 MB) solo cuando busca o añade una parada, guardada una semana en `/data`. Las peticiones se
-espacian y una rechazada se reintenta dos veces. Las salidas son el tiempo
-real de SL cuando el vehículo está localizado; si no, el horario.
+Una clave privada de Rejseplanen permite **50.000 peticiones al mes**. La integración las ahorra:
+
+- solo se leen los dispositivos creados en Gladys, una petición por parada distinta y lectura (dos
+  seguimientos de la misma parada la comparten), con una ventana de una hora;
+- entre dos lecturas, un pulso cada 30 segundos envejece el panel (cuentas atrás, «hora de salir»)
+  sin ninguna petición;
+- cuando ninguna parada seguida tiene salidas en los próximos 30 minutos (de noche, en una línea
+  tranquila), las lecturas se detienen hasta 25 minutos antes de la primera, o 30 minutos cuando no
+  se anuncia nada;
+- una respuesta de cuota (HTTP 429) detiene las lecturas 15 minutos; una clave rechazada las detiene
+  hasta que cambie; el widget y la acción de escena nunca provocan una lectura;
+- buscar o añadir una parada cuesta una petición cada una (al añadir se leen 12 horas para comprobar
+  los filtros).
+
+Una parada leída cada 5 minutos, de día y de noche, son unas 8.600 peticiones al mes; cada minuto,
+unas 43.000. El estado muestra las peticiones contadas este mes. Las salidas son en tiempo real
+cuando Rejseplanen sigue el vehículo; si no, según el horario.
 
 ## Solución de problemas
 
+- **«Introduzca su clave API de Rejseplanen»**: pegue en la configuración la clave recibida de
+  Rejseplanen Labs.
+- **«Rejseplanen rechaza la clave API»**: compruebe la clave (sin espacios, completa); no se lee nada
+  hasta que cambie.
+- **«Cuota de Rejseplanen alcanzada»**: lea con menos frecuencia o siga menos paradas; las lecturas
+  se reanudan tras 15 minutos.
 - **Ningún dispositivo en Descubrir**: añada primero la parada con «Añadir una parada».
-- **«No se puede contactar con SL»**: el equipo de Gladys no tiene acceso a Internet, SL no funciona
-  o se superó su cuota (HTTP 429). La integración reintenta en cada actualización y avisa cuando
-  vuelve.
 - **Se rechaza un filtro de línea**: la respuesta muestra las líneas vistas en la parada en las
-  próximas 20 horas; escriba la línea tal como aparece allí.
-- **Varias paradas tienen el mismo nombre** (`Slussen` y `Slussen (ersättningstrafik)`, la parada
-  del servicio sustitutivo): use el número que da «Buscar una parada».
-- **Un disparador no se activa**: compruebe la línea (exacta, en mayúsculas) y que el dispositivo
-  existe en Gladys: solo se leen los dispositivos creados.
+  próximas 12 horas; escriba la línea tal como aparece.
+- **Varias paradas tienen el mismo nombre** (la estación y sus paradas de autobús, `Roskilde St.`):
+  use el número que muestra «Buscar una parada».
+- **Un disparador no se activa**: compruebe la línea (tal como la escribe Rejseplanen) y que el
+  dispositivo existe en Gladys: solo se leen los dispositivos creados.
 
 ## Límites
 
-- Desarrollada sin vivir en Estocolmo, contra la API real de SL: sus comentarios son bienvenidos.
+- Desarrollada sin clave de Rejseplanen y sin vivir en Dinamarca: sus comentarios son bienvenidos.
 - Los nombres de funciones se fijan al crear el dispositivo.
-- Los mensajes de tráfico están en sueco y nunca se traducen.
-- SL devuelve las próximas salidas de cada línea y dirección para 20 horas, no todas: el widget y
-  las cuentas atrás muestran las primeras, lo que necesita un panel.
-- Solo SL: ni trenes de larga distancia de SJ ni otras regiones de Suecia.
+- Entre dos lecturas, un nuevo retraso o una cancelación solo aparece en la lectura siguiente.
+- Los mensajes de tráfico de Rejseplanen no se leen.
+- Las paradas y destinos están en danés, tal como los escribe Rejseplanen.
 
 ## Créditos
 
-Datos: SL, publicados en [Trafiklab](https://www.trafiklab.se/api/our-apis/sl/). Inspirada en la
-integración comunitaria HASL para Home Assistant y en la integración `gladys-entur`.
+Datos: API 2.0 de [Rejseplanen](https://www.rejseplanen.dk). Respuestas reales de las pruebas
+tomadas de [pyRejseplan](https://github.com/Jawar19/pyRejseplan) (MIT, Jawar19), la biblioteca de la
+integración Rejseplanen de Home Assistant. Inspirada en esa integración y en `gladys-sl-stockholm`.
