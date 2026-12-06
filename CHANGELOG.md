@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 ### Added
 
 - A device per watched Danish stop (optionally filtered by lines, direction or
@@ -24,3 +26,6 @@ the notes of the version's GitHub Release.
 - Reads within the free quota of 50,000 requests a month: one request per stop,
   countdowns between reads, pauses at night and on a quota answer.
 - Texts and documentation in English, French, German and Spanish.
+
+[Unreleased]: https://github.com/guim31/gladys-rejseplanen/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/guim31/gladys-rejseplanen/releases/tag/v1.0.0
