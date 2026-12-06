@@ -95,7 +95,7 @@ device in Gladys. Two settings hide the cancelled departures and the legend.
 
 ## Scene triggers
 
-Each trigger can be limited to a stop, to a line (as Rejseplanen writes it: `5C`, `A`, `M2`; a
+Each trigger can be limited to a stop, to a line (exactly as Rejseplanen writes it, case included: `5C`, `A`, `M2`; a
 train is known by its name, `IC 50141`) and to transport types.
 
 - **Time to leave**: a departure leaves in the chosen number of minutes (1 to 20). Fires once per

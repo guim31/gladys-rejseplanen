@@ -98,7 +98,7 @@ l'appareil dans Gladys. Deux réglages masquent les départs supprimés et la l�
 
 ## Déclencheurs de scène
 
-Chaque déclencheur peut être limité à un arrêt, à une ligne (telle que Rejseplanen l'écrit : `5C`,
+Chaque déclencheur peut être limité à un arrêt, à une ligne (exactement telle que Rejseplanen l'écrit, majuscules comprises : `5C`,
 `A`, `M2` ; un train se reconnaît à son nom, `IC 50141`) et à des types de transport.
 
 - **C'est l'heure de partir** : un départ part dans le nombre de minutes choisi (1 à 20). Une fois

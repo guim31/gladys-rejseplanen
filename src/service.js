@@ -107,8 +107,13 @@ export function parseTypes(value) {
   return sortTypes(list.map((item) => String(item).trim().toLowerCase()));
 }
 
-/** "2026-12" in UTC: the month of the request counter. */
-const monthOf = (ms) => new Date(ms).toISOString().slice(0, 7);
+const monthFormat = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Copenhagen',
+  year: 'numeric',
+  month: '2-digit',
+});
+/** "2026-12" in Danish time: the month of the request counter. */
+const monthOf = (ms) => monthFormat.format(new Date(ms)).slice(0, 7);
 
 export class RejseplanenService {
   /**
@@ -144,7 +149,10 @@ export class RejseplanenService {
     this.pause = null; // 'quiet' | 'quota' | null
     this.lastError = null;
     this.lastErrorKind = null;
+    // Stops failing while others answer: said once per streak.
+    this.failingStops = new Set();
     this.inflight = null;
+    this.queued = null;
     this.timer = null;
   }
 
@@ -184,7 +192,14 @@ export class RejseplanenService {
     this.config = config;
     await this.publishDiscovered();
     await this.updateConnectionStatus();
-    await this.refresh({ republish: true });
+    // Gladys restarted: everything published again from the boards; a read
+    // only for the stops never read (a restart loop must not spend the quota).
+    const unread = this.createdWatches().some((watch) => !this.boards.has(watchKey(watch)));
+    if (unread) {
+      await this.refresh({ republish: true });
+    } else {
+      await this.publishAll({ force: true });
+    }
   }
 
   async reconfigure(config) {
@@ -255,10 +270,17 @@ export class RejseplanenService {
       await this.gladys.setConnectionStatus(false, sayAll(TEXT, 'keyMissing')).catch(() => {});
       return;
     }
+    let message = null;
     if (this.lastErrorKind === 'key') {
-      return;
+      message = sayAll(TEXT, 'keyRefused');
+    } else if (this.pause === 'quota' && this.now() < this.nextReadAt) {
+      message = sayAll(TEXT, 'quota', { minutes: QUOTA_PAUSE_MINUTES });
     }
-    await this.gladys.setConnectionStatus(true).catch(() => {});
+    await (
+      message
+        ? this.gladys.setConnectionStatus(false, message)
+        : this.gladys.setConnectionStatus(true)
+    ).catch(() => {});
   }
 
   // --- Devices ----------------------------------------------------------------
@@ -373,8 +395,19 @@ export class RejseplanenService {
 
   refresh(options = {}) {
     if (this.inflight) {
-      // A read in progress may predate a device just created: read again after it.
-      return this.inflight.then(() => this.refresh(options));
+      // A read in progress may predate a device just created: one more read
+      // after it, shared by every caller arriving meanwhile ("Add all" on ten
+      // devices reads twice, not ten times).
+      this.queuedRepublish ||= Boolean(options.republish);
+      this.queuedForce ||= Boolean(options.force);
+      this.queued ??= this.inflight.then(() => {
+        const next = { republish: this.queuedRepublish, force: this.queuedForce };
+        this.queued = null;
+        this.queuedRepublish = false;
+        this.queuedForce = false;
+        return this.refresh(next);
+      });
+      return this.queued;
     }
     this.inflight = this.doRefresh(options).finally(() => {
       this.inflight = null;
@@ -391,34 +424,53 @@ export class RejseplanenService {
       return;
     }
     const now = this.now();
+    if (this.quotaPaused(now)) {
+      // No request during a quota pause, even for a device just created.
+      await this.publishAll({ force: republish });
+      return;
+    }
     this.attemptedAt = now;
     // One request per distinct stop, one after the other.
     const stops = [...new Set(watches.map((watch) => watch.id))];
     const results = new Map();
+    const failed = new Map();
     let lastError = null;
     for (const id of stops) {
       try {
         results.set(id, await this.api.departures(id));
       } catch (err) {
         lastError = err;
-        logger.debug(`Cannot read the departures of ${id}: ${err.message}`);
+        failed.set(id, err);
         // A refused key or the quota fails every stop: no more requests.
         if (err.kind === 'key' || err.kind === 'quota') {
           break;
         }
       }
     }
-    if (results.size === 0) {
+    const stopped = lastError?.kind === 'key' || lastError?.kind === 'quota';
+    if (results.size === 0 || stopped) {
+      // Every stop failed, or the key or the quota stopped the read midway.
       await this.readFailed(lastError, now);
-      // The countdowns go on from the last expected times.
-      await this.publishAll();
-      return;
-    }
-    if (this.lastError) {
+      if (results.size === 0) {
+        // The countdowns go on from the last expected times.
+        await this.publishAll();
+        return;
+      }
+    } else if (this.lastError) {
       logger.info('Rejseplanen reachable again');
       this.lastError = null;
       this.lastErrorKind = null;
       await this.gladys.setConnectionStatus(true).catch(() => {});
+    }
+    // A stop failing while others answer: said once per streak.
+    for (const id of stops) {
+      const err = failed.get(id);
+      if (err && !stopped && !this.failingStops.has(id)) {
+        this.failingStops.add(id);
+        logger.warn(`Cannot read the departures of stop ${id}: ${err.message}`);
+      } else if (results.has(id) && this.failingStops.delete(id)) {
+        logger.info(`Departures of stop ${id} read again`);
+      }
     }
     this.refreshedAt = now;
     const events = [];
@@ -435,7 +487,9 @@ export class RejseplanenService {
       events.push(...found.events);
       memoryChanged ||= found.memoryChanged;
     }
-    this.scheduleNextRead(watches, now);
+    if (!this.quotaPaused(now) && this.lastErrorKind !== 'key') {
+      this.scheduleNextRead(watches, now);
+    }
     memoryChanged = this.pruneMemory(now) || memoryChanged;
     if (memoryChanged) {
       await this.save();
@@ -444,6 +498,10 @@ export class RejseplanenService {
     for (const { key, data } of events) {
       await this.fire(key, data);
     }
+  }
+
+  quotaPaused(now = this.now()) {
+    return this.pause === 'quota' && now < this.nextReadAt;
   }
 
   /** Every stop failed: said once per streak, and a pause when the quota is reached. */
@@ -478,9 +536,13 @@ export class RejseplanenService {
       .filter(Boolean)
       .map((departure) => departure.expected);
     const first = firsts.length > 0 ? Math.min(...firsts) : null;
+    // A stop never read (it failed): no quiet pause, it is tried again soon.
+    const unread = watches.some((watch) => !this.boards.has(watchKey(watch)));
     let next = now + interval;
     let pause = null;
-    if (first === null) {
+    if (unread) {
+      // next stays at the interval
+    } else if (first === null) {
       pause = 'quiet';
       next = Math.max(next, now + EMPTY_PAUSE_MINUTES * 60000);
     } else if (first - now > QUIET_MINUTES * 60000) {
@@ -693,6 +755,7 @@ export class RejseplanenService {
     if (
       !board &&
       this.isCreated(externalId) &&
+      !this.quotaPaused() &&
       !(this.now() - this.attemptedAt < this.config.refreshSeconds * 1000)
     ) {
       await this.refresh();

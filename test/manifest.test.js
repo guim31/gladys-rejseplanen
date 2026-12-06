@@ -203,3 +203,17 @@ test('the catalog countries: Denmark, which needs Gladys >= 5.3.0', () => {
   assert.deepEqual(manifest.countries, ['DK']);
   assert.match(manifest.gladys_version, /^>=\s*5\.3\.0$/, 'countries needs Gladys 5.3.0');
 });
+
+test('no text of the manifest or of the docs speaks of another network', async () => {
+  const texts = [
+    JSON.stringify(manifest),
+    ...(await Promise.all(
+      ['en', 'fr', 'de', 'es'].map((lang) =>
+        readFile(new URL(`../docs/${lang}.md`, import.meta.url), 'utf8'),
+      ),
+    )),
+  ];
+  for (const text of texts) {
+    assert.doesNotMatch(text, /\bSL\b|Stockholm|Slussen|Åkeshov|Trafiklab|TfL/);
+  }
+});

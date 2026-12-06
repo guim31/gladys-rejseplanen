@@ -102,7 +102,7 @@ Gerät in Gladys gegeben hast. Zwei Einstellungen blenden die Ausfälle und die 
 
 ## Szenen-Auslöser
 
-Jeder Auslöser lässt sich auf eine Haltestelle, eine Linie (wie Rejseplanen sie schreibt: `5C`,
+Jeder Auslöser lässt sich auf eine Haltestelle, eine Linie (genau wie Rejseplanen sie schreibt, mit Großbuchstaben: `5C`,
 `A`, `M2`; ein Zug heißt nach seinem Namen, `IC 50141`) und Verkehrsmittel beschränken.
 
 - **Zeit zu gehen**: Eine Abfahrt fährt in der gewählten Zahl Minuten (1 bis 20). Einmal pro

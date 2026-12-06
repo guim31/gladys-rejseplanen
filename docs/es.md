@@ -98,7 +98,7 @@ dispositivo en Gladys. Dos ajustes ocultan las salidas canceladas y la leyenda.
 
 ## Disparadores de escena
 
-Cada disparador puede limitarse a una parada, a una línea (tal como la escribe Rejseplanen: `5C`,
+Cada disparador puede limitarse a una parada, a una línea (exactamente como la escribe Rejseplanen, mayúsculas incluidas: `5C`,
 `A`, `M2`; un tren se reconoce por su nombre, `IC 50141`) y a tipos de transporte.
 
 - **Hora de salir**: una salida parte en el número de minutos elegido (1 a 20). Una vez por salida,

@@ -124,9 +124,12 @@ export function parseDepartures(raw, now) {
       line,
       type: typeOf(product?.cls),
       destination: clean(entry.direction) || '?',
-      platform: clean(
-        entry.rtTrack ?? entry.rtPlatform?.text ?? entry.track ?? entry.platform?.text,
-      ),
+      // The real-time track first; an empty value never hides the planned one.
+      platform:
+        clean(entry.rtTrack) ||
+        clean(entry.rtPlatform?.text) ||
+        clean(entry.track) ||
+        clean(entry.platform?.text),
       aimed,
       expected,
       minutes: Math.max(0, Math.floor((expected - now) / 60000)),

@@ -535,10 +535,10 @@
             "es": "Línea (vacío: todas)"
           },
           "description": {
-            "en": "As Rejseplanen writes it: 5C, A, M2, 210R (a train: its name, e.g. IC 50141).",
-            "fr": "Telle que Rejseplanen l'écrit : 5C, A, M2, 210R (un train : son nom, ex. IC 50141).",
-            "de": "Wie Rejseplanen sie schreibt: 5C, A, M2, 210R (ein Zug: sein Name, z. B. IC 50141).",
-            "es": "Tal como la escribe Rejseplanen: 5C, A, M2, 210R (un tren: su nombre, p. ej. IC 50141)."
+            "en": "Exactly as Rejseplanen writes it, case included: 5C, A, M2, 210R; a train by its name, e.g. IC 50141.",
+            "fr": "Exactement telle que Rejseplanen l'écrit, majuscules comprises : 5C, A, M2, 210R ; un train par son nom, ex. IC 50141.",
+            "de": "Genau wie Rejseplanen sie schreibt, mit Großbuchstaben: 5C, A, M2, 210R; ein Zug mit seinem Namen, z. B. IC 50141.",
+            "es": "Exactamente como la escribe Rejseplanen, mayúsculas incluidas: 5C, A, M2, 210R; un tren por su nombre, p. ej. IC 50141."
           },
           "placeholder": {
             "en": "e.g. 5C",
@@ -850,10 +850,10 @@
             "es": "Línea (vacío: todas)"
           },
           "description": {
-            "en": "As Rejseplanen writes it: 5C, A, M2, 210R (a train: its name, e.g. IC 50141).",
-            "fr": "Telle que Rejseplanen l'écrit : 5C, A, M2, 210R (un train : son nom, ex. IC 50141).",
-            "de": "Wie Rejseplanen sie schreibt: 5C, A, M2, 210R (ein Zug: sein Name, z. B. IC 50141).",
-            "es": "Tal como la escribe Rejseplanen: 5C, A, M2, 210R (un tren: su nombre, p. ej. IC 50141)."
+            "en": "Exactly as Rejseplanen writes it, case included: 5C, A, M2, 210R; a train by its name, e.g. IC 50141.",
+            "fr": "Exactement telle que Rejseplanen l'écrit, majuscules comprises : 5C, A, M2, 210R ; un train par son nom, ex. IC 50141.",
+            "de": "Genau wie Rejseplanen sie schreibt, mit Großbuchstaben: 5C, A, M2, 210R; ein Zug mit seinem Namen, z. B. IC 50141.",
+            "es": "Exactamente como la escribe Rejseplanen, mayúsculas incluidas: 5C, A, M2, 210R; un tren por su nombre, p. ej. IC 50141."
           },
           "placeholder": {
             "en": "e.g. 5C",
@@ -1165,10 +1165,10 @@
             "es": "Línea (vacío: todas)"
           },
           "description": {
-            "en": "As Rejseplanen writes it: 5C, A, M2, 210R (a train: its name, e.g. IC 50141).",
-            "fr": "Telle que Rejseplanen l'écrit : 5C, A, M2, 210R (un train : son nom, ex. IC 50141).",
-            "de": "Wie Rejseplanen sie schreibt: 5C, A, M2, 210R (ein Zug: sein Name, z. B. IC 50141).",
-            "es": "Tal como la escribe Rejseplanen: 5C, A, M2, 210R (un tren: su nombre, p. ej. IC 50141)."
+            "en": "Exactly as Rejseplanen writes it, case included: 5C, A, M2, 210R; a train by its name, e.g. IC 50141.",
+            "fr": "Exactement telle que Rejseplanen l'écrit, majuscules comprises : 5C, A, M2, 210R ; un train par son nom, ex. IC 50141.",
+            "de": "Genau wie Rejseplanen sie schreibt, mit Großbuchstaben: 5C, A, M2, 210R; ein Zug mit seinem Namen, z. B. IC 50141.",
+            "es": "Exactamente como la escribe Rejseplanen, mayúsculas incluidas: 5C, A, M2, 210R; un tren por su nombre, p. ej. IC 50141."
           },
           "placeholder": {
             "en": "e.g. 5C",
@@ -1353,16 +1353,16 @@
     {
       "key": "get_next_departures",
       "label": {
-        "en": "Read the next SL departures",
-        "fr": "Lire les prochains départs SL",
-        "de": "Nächste SL-Abfahrten lesen",
-        "es": "Leer las próximas salidas de SL"
+        "en": "Read the next departures",
+        "fr": "Lire les prochains départs",
+        "de": "Nächste Abfahrten lesen",
+        "es": "Leer las próximas salidas"
       },
       "description": {
-        "en": "The next departures of a watched stop, with a sentence ready to send: \"Metro 17 to Åkeshov at Slussen: in 3 and 8 min\".",
-        "fr": "Les prochains départs d'un arrêt suivi, avec une phrase prête à envoyer : « Métro 17 vers Åkeshov à Slussen : dans 3 et 8 min ».",
-        "de": "Die nächsten Abfahrten einer verfolgten Haltestelle, mit einem fertigen Satz: „U-Bahn 17 nach Åkeshov ab Slussen: in 3 und 8 Min.“",
-        "es": "Las próximas salidas de una parada seguida, con una frase lista: «Metro 17 hacia Åkeshov en Slussen: en 3 y 8 min»."
+        "en": "The next departures of a watched stop, with a sentence ready to send: \"Bus 5C to Husum Torv at Nørreport St.: in 3 and 8 min\".",
+        "fr": "Les prochains départs d'un arrêt suivi, avec une phrase prête à envoyer : « Bus 5C vers Husum Torv à Nørreport St. : dans 3 et 8 min ».",
+        "de": "Die nächsten Abfahrten einer verfolgten Haltestelle, mit einem fertigen Satz: „Bus 5C nach Husum Torv ab Nørreport St.: in 3 und 8 Min.“",
+        "es": "Las próximas salidas de una parada seguida, con una frase lista: «Bus 5C hacia Husum Torv en Nørreport St.: en 3 y 8 min»."
       },
       "timeout_seconds": 30,
       "fields": [

@@ -631,3 +631,58 @@ test('a language change renames the devices and the names offered to new ones', 
   assert.equal(world.fake.discoveredDevices[0].name, 'Rejseplanen · Nørreport St. (Metro, Bus)');
   assert.equal(world.fake.discoveredDevices[0].features[0].name, 'Nächste Abfahrt');
 });
+
+test('a quota pause holds for a new device, a Gladys restart and the widget', async (t) => {
+  const world = await createWorld();
+  t.after(() => world.app.stop());
+  await action(world, 'add_stop', { stop: NORREPORT });
+  await action(world, 'add_stop', { stop: ROSKILDE });
+  await create(world, 'Nørreport');
+  world.network.fail = 429;
+  world.clock.advance(minutes(5));
+  await world.service.tick();
+  const calls = world.network.calls.length;
+  const roskilde = await create(world, 'Roskilde');
+  await world.service.resync(world.service.config);
+  await world.fake.widgetGet('departures', { settings: { stop: roskilde.external_id } });
+  assert.equal(world.network.calls.length, calls, 'no request during the quota pause');
+  assert.equal(world.fake.connectionStatus.connected, false);
+  assert.match(world.fake.connectionStatus.message.en, /quota reached/);
+});
+
+test('a Gladys restart republishes from the boards, without a read', async (t) => {
+  const world = await createWorld();
+  t.after(() => world.app.stop());
+  await action(world, 'add_stop', { stop: NORREPORT });
+  await create(world, 'Nørreport');
+  const calls = world.network.calls.length;
+  await world.service.resync(world.service.config);
+  await world.service.resync(world.service.config);
+  assert.equal(world.network.calls.length, calls);
+});
+
+test('devices created together share one more read', async (t) => {
+  const world = await createWorld();
+  t.after(() => world.app.stop());
+  await action(world, 'add_stop', { stop: NORREPORT });
+  await action(world, 'add_stop', { stop: NORREPORT, lines: '5C' });
+  await action(world, 'add_stop', { stop: NORREPORT, lines: 'A' });
+  const before = world.network.departureRequests().length;
+  await Promise.all(world.fake.discoveredDevices.map((device) => world.fake.deviceCreated(device)));
+  assert.ok(world.network.departureRequests().length - before <= 2);
+});
+
+test('a stop failing alone is said once, and is tried again at the interval', async (t) => {
+  const world = await createWorld();
+  t.after(() => world.app.stop());
+  await action(world, 'add_stop', { stop: NORREPORT });
+  await action(world, 'add_stop', { stop: ROSKILDE });
+  delete world.network.stops[ROSKILDE];
+  world.network.stops[NORREPORT] = fixtureJson('departures-empty.json');
+  const logs = captureLogs(t, 'warn');
+  await create(world, 'Nørreport');
+  await create(world, 'Roskilde');
+  assert.equal(logs.filter((line) => /stop 8600617/.test(line.text)).length, 1);
+  // Roskilde never read: no 30-minute quiet pause.
+  assert.ok(world.service.nextReadAt - world.clock.now() <= 5 * 60000);
+});

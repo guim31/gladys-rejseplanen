@@ -187,3 +187,14 @@ test('product classes, line matching and filters', () => {
   assert.equal(cancelled.cancelled, true);
   assert.equal(fold('Nørre Æble Ålborg'), 'norre aeble aalborg');
 });
+
+test('an empty real-time track never hides the planned one; every departure of the window', async () => {
+  const raw = structuredClone(fixtureJson('departures-8600617.json').Departure);
+  raw[0].rtTrack = '';
+  raw[0].rtPlatform = { type: 'PL', text: '' };
+  assert.equal(parseDepartures(raw, FIXTURE_TIME)[0].platform, '1');
+  const { api, calls } = client(() => answer({}));
+  await api.departures('8600617', 720);
+  assert.equal(new URL(calls[0].url).searchParams.get('maxJourneys'), '-1');
+  assert.equal(new URL(calls[0].url).searchParams.get('duration'), '720');
+});

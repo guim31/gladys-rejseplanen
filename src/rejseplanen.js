@@ -162,7 +162,12 @@ export class Rejseplanen {
     if (!stop) {
       throw new RejseplanenError(`${HOST}: invalid stop`, { kind: 'stop' });
     }
-    const body = await this.get('departureBoard', { id: stop, duration: minutes });
+    // maxJourneys -1: every departure of the window, never a default cap.
+    const body = await this.get('departureBoard', {
+      id: stop,
+      duration: minutes,
+      maxJourneys: -1,
+    });
     return asList(body.Departure);
   }
 }
